@@ -3,8 +3,9 @@ import Link from "next/link";
 import { getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: "Blog - VoiceAssist",
-  description: "Articles about voice assistants, AI, Gemini API, and open-source development.",
+  title: "Blog",
+  description: "Guides and insights on Android voice AI, hands-free Car Mode, and privacy-first voice assistants.",
+  alternates: { canonical: "/blog" },
 };
 
 export default function BlogPage() {
