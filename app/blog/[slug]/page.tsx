@@ -21,8 +21,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${post.title} - VoiceAssist Blog`,
+    title: post.title,
     description: post.description,
+    alternates: { canonical: `/blog/${post.slug}` },
   };
 }
 
@@ -153,7 +154,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             href="/download"
             className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--primary)] text-[var(--background)] rounded-full font-semibold hover:brightness-110 transition-all"
           >
-            Download APK
+            Get Strawberry on Android
           </Link>
         </div>
       </article>
