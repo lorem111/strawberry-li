@@ -1,16 +1,111 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Features from "@/components/Features";
+import VoiceShowcase from "@/components/VoiceShowcase";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
+import Link from "next/link";
+
+const FAQS = [
+  {
+    q: "Do I need an account to try Strawberry?",
+    a: "No. Strawberry includes instant Free Guest Mode so you can speak, type, and try on-device actions immediately without signing in. Sign in with Google anytime to unlock 46 HD streaming voices and faster responses.",
+  },
+  {
+    q: "Can Strawberry replace Google Assistant on Android?",
+    a: "Yes. Open Strawberry Settings → Set as Default Assistant (or Android Settings → Default apps → Digital assistant app) to launch Strawberry from your power button or home corner swipe.",
+  },
+  {
+    q: "Does Strawberry work hands-free in my car over Bluetooth?",
+    a: "Yes. Car Mode is built for Bluetooth hands-free audio, continuous voice loops, and pure black OLED readability so you can talk safely without staring at your screen.",
+  },
+  {
+    q: "Are my conversations stored on your servers?",
+    a: "No. Your chat history and attached photos stay stored locally on your Android device and can be deleted anytime inside the app.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="min-h-screen bg-black text-[#FAFAFA]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <Navbar />
       <main>
         <Hero />
         <Features />
+        <VoiceShowcase />
+
+        {/* Use-Case Guide Links (Internal SEO Hub) */}
+        <section className="border-t border-white/10 bg-black px-6 py-20">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Explore how people use Strawberry every day
+            </h2>
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+              <Link
+                href="/replace-google-assistant"
+                className="rounded-2xl border border-white/10 bg-[#121214] p-6 transition-colors hover:border-[#FF5C6C]/50"
+              >
+                <h3 className="text-base font-semibold text-white">Replace Google Assistant</h3>
+                <p className="mt-2 text-sm text-zinc-400">
+                  Bind Strawberry to your Samsung, Pixel, or Xiaomi power button in 30 seconds.
+                </p>
+              </Link>
+              <Link
+                href="/car-mode-voice-ai"
+                className="rounded-2xl border border-white/10 bg-[#121214] p-6 transition-colors hover:border-[#FF5C6C]/50"
+              >
+                <h3 className="text-base font-semibold text-white">Hands-Free Car Mode AI</h3>
+                <p className="mt-2 text-sm text-zinc-400">
+                  Eyes-free Bluetooth voice loops, glare-free OLED UI, and voice navigation triggers.
+                </p>
+              </Link>
+              <Link
+                href="/voice-assistant-without-login"
+                className="rounded-2xl border border-white/10 bg-[#121214] p-6 transition-colors hover:border-[#FF5C6C]/50"
+              >
+                <h3 className="text-base font-semibold text-white">Try Without Sign-In</h3>
+                <p className="mt-2 text-sm text-zinc-400">
+                  Instant Free Guest Mode with local-only chat history — zero account friction.
+                </p>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="border-t border-white/10 bg-black px-6 py-20">
+          <div className="mx-auto max-w-4xl">
+            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Frequently Asked Questions
+            </h2>
+            <div className="mt-8 space-y-4">
+              {FAQS.map((item) => (
+                <div key={item.q} className="rounded-2xl border border-white/10 bg-[#121214] p-6">
+                  <h3 className="text-base font-semibold text-white">{item.q}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{item.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <CTA />
       </main>
       <Footer />
