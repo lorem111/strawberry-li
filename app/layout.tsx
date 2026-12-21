@@ -32,6 +32,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  verification: {
+    google: "k3qoM14-RPYOrt4PBn-eyAvvk08Ns6cwmxrGrb1Q73c",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -63,7 +66,7 @@ const appJsonLd = {
   url: SITE_URL,
   downloadUrl: playStoreUrl("jsonld"),
   installUrl: playStoreUrl("jsonld"),
-  softwareVersion: "2.0.0",
+  softwareVersion: "2.0.2",
   description:
     "Hands-free AI voice assistant for Android with natural HD streaming voices, Bluetooth Car Mode, on-device voice actions, photo Q&A, and instant Free Guest Mode.",
   offers: {
@@ -99,7 +102,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(appJsonLd) }}
         />
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-N8MN9JKYP3"
+          src="https://www.googletagmanager.com/gtag/js?id=G-8TWQ495DE6"
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
@@ -107,6 +110,7 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
+            gtag('config', 'G-8TWQ495DE6');
             gtag('config', 'G-N8MN9JKYP3');
           `}
         </Script>
