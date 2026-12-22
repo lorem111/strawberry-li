@@ -1,5 +1,6 @@
 export const SITE_URL = "https://strawberry.li";
 export const PLAY_PACKAGE = "com.lorem.strawberry";
+export const DISCORD_INVITE_URL = "https://discord.gg/swer96yR8F";
 
 /**
  * Builds a Google Play Store link with Play Install Referrer UTM attribution so

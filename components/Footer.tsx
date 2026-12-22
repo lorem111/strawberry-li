@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { DISCORD_INVITE_URL } from "@/lib/links";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -81,7 +82,7 @@ export default function Footer() {
                 Quick Start
               </Link>
               <a
-                href="https://discord.gg/WFVZnBMzdc"
+                href={DISCORD_INVITE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-zinc-400 hover:text-white"

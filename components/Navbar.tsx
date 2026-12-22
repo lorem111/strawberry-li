@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { playStoreUrl } from "@/lib/links";
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -36,12 +37,14 @@ export default function Navbar() {
         </div>
 
         <div className="hidden md:flex md:items-center md:gap-3">
-          <Link
-            href="/download"
+          <a
+            href={playStoreUrl("navbar_cta")}
+            target="_blank"
+            rel="noopener noreferrer"
             className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-black transition-transform hover:scale-105"
           >
-            Get on Android
-          </Link>
+            Get on Google Play
+          </a>
         </div>
 
         <button
@@ -67,13 +70,15 @@ export default function Navbar() {
                 {link.name}
               </Link>
             ))}
-            <Link
-              href="/download"
+            <a
+              href={playStoreUrl("navbar_mobile_cta")}
+              target="_blank"
+              rel="noopener noreferrer"
               className="mt-3 rounded-full bg-white px-4 py-2.5 text-center text-sm font-semibold text-black"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Get on Android
-            </Link>
+              Get on Google Play
+            </a>
           </div>
         </div>
       )}
