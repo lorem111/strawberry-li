@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import CTA from "@/components/CTA";
 import { ALTERNATIVES, ALTERNATIVE_BY_SLUG } from "@/lib/alternatives";
 import { SITE_URL, playStoreUrl } from "@/lib/links";
+import { createSeo } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -20,18 +21,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const spec = ALTERNATIVE_BY_SLUG.get(slug);
   if (!spec) return { title: "Comparison Not Found" };
 
-  return {
+  return createSeo({
     title: spec.title,
     description: spec.description,
-    alternates: { canonical: `/alternatives/${spec.slug}` },
-    openGraph: {
-      type: "article",
-      url: `${SITE_URL}/alternatives/${spec.slug}`,
-      title: spec.title,
-      description: spec.description,
-      images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630, alt: spec.title }],
-    },
-  };
+    path: `/alternatives/${spec.slug}`,
+    type: "article",
+  });
 }
 
 export default async function AlternativeComparisonPage({ params }: PageProps) {
@@ -72,10 +67,14 @@ export default async function AlternativeComparisonPage({ params }: PageProps) {
       />
       <Navbar />
       <main className="mx-auto max-w-4xl px-6 py-20">
-        <nav aria-label="Breadcrumb" className="text-xs text-zinc-500 mb-6 flex items-center gap-2">
-          <Link href="/" className="hover:text-white">Strawberry</Link>
+        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-zinc-400">
+          <Link href="/" className="hover:text-white">
+            Strawberry
+          </Link>
           <span>/</span>
-          <Link href="/alternatives" className="hover:text-white">Comparisons</Link>
+          <Link href="/alternatives" className="hover:text-white">
+            Comparisons
+          </Link>
           <span>/</span>
           <span className="text-[#FF5C6C]">vs {spec.competitor}</span>
         </nav>
@@ -97,31 +96,37 @@ export default async function AlternativeComparisonPage({ params }: PageProps) {
 
         <div className="mt-8 flex flex-wrap gap-3">
           <a
-            href={playStoreUrl(spec.utmMedium)}
+            href={playStoreUrl({
+              source: "strawberry_li",
+              medium: spec.utmMedium,
+              campaign: "alternatives",
+            })}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black hover:scale-105 transition-transform"
+            className="rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black transition-transform hover:scale-105"
           >
             Try Strawberry Free on Google Play
           </a>
           <Link
-            href="/download"
+            href="/pro"
             className="rounded-full border border-white/15 bg-[#161618] px-6 py-3.5 text-sm font-medium text-white"
           >
-            Desktop QR Code
+            Explore Strawberry Pro
           </Link>
         </div>
 
         {/* Feature Comparison Table */}
         <section className="mt-14">
-          <h2 className="text-2xl font-bold text-white mb-5">Feature-by-Feature Breakdown</h2>
+          <h2 className="mb-5 text-2xl font-bold text-white">Feature-by-Feature Breakdown</h2>
           <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#121214]">
-            <table className="w-full text-left text-sm border-collapse">
+            <table className="w-full border-collapse text-left text-sm">
               <thead className="bg-white/5 text-xs uppercase tracking-wider text-zinc-400">
                 <tr>
-                  <th className="px-5 py-4 border-b border-white/10">Capability</th>
-                  <th className="px-5 py-4 border-b border-white/10 text-[#FF5C6C]">Strawberry 2.0</th>
-                  <th className="px-5 py-4 border-b border-white/10">{spec.competitor}</th>
+                  <th className="border-b border-white/10 px-5 py-4">Capability</th>
+                  <th className="border-b border-white/10 px-5 py-4 text-[#FF5C6C]">
+                    Strawberry 2.0
+                  </th>
+                  <th className="border-b border-white/10 px-5 py-4">{spec.competitor}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/10">
@@ -169,10 +174,14 @@ export default async function AlternativeComparisonPage({ params }: PageProps) {
         </section>
 
         {/* Cross-links */}
-        <div className="mt-12 flex flex-wrap gap-4 text-sm text-zinc-400 border-t border-white/10 pt-8">
+        <div className="mt-12 flex flex-wrap gap-4 border-t border-white/10 pt-8 text-sm text-zinc-400">
           <span>More comparisons:</span>
           {others.map((o) => (
-            <Link key={o.slug} href={`/alternatives/${o.slug}`} className="text-[#FF5C6C] hover:underline">
+            <Link
+              key={o.slug}
+              href={`/alternatives/${o.slug}`}
+              className="text-[#FF5C6C] hover:underline"
+            >
               vs {o.competitor} →
             </Link>
           ))}

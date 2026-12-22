@@ -3,6 +3,7 @@ import { Manrope } from "next/font/google";
 import Script from "next/script";
 import CursorGlow from "@/components/CursorGlow";
 import { SITE_URL, playStoreUrl } from "@/lib/links";
+import { PRO_PLAN } from "@/lib/plans";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s | Strawberry",
   },
   description:
-    "Fast, natural AI voice assistant for Android. Replace your default voice assistant, talk hands-free in Car Mode, run on-device actions, and start instantly in Free Guest Mode.",
+    "Fast, natural AI voice assistant for Android. Replace your default voice assistant, talk hands-free in Car Mode, run on-device actions, start free without an account, or upgrade to Strawberry Pro.",
   keywords: [
     "AI voice assistant Android",
     "hands-free AI assistant",
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
     "Car Mode AI voice",
     "Bluetooth voice assistant",
     "free AI voice app Android",
+    "Strawberry Pro",
     "Strawberry voice assistant",
   ],
   authors: [{ name: "Strawberry" }],
@@ -42,13 +44,22 @@ export const metadata: Metadata = {
     siteName: "Strawberry",
     title: "Strawberry — Hands-Free AI Voice Assistant for Android",
     description:
-      "Natural HD voices, Bluetooth Car Mode, on-device actions, and instant Free Guest Mode — built natively for Android.",
+      "Natural HD voices, Bluetooth Car Mode, on-device actions, instant Free Guest Mode, and Strawberry Pro — built natively for Android.",
+    images: [
+      {
+        url: `${SITE_URL}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: "Strawberry — Hands-Free AI Voice Assistant for Android",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Strawberry — Hands-Free AI Voice Assistant for Android",
     description:
-      "Natural HD voices, Bluetooth Car Mode, on-device actions, and instant Free Guest Mode — built natively for Android.",
+      "Natural HD voices, Bluetooth Car Mode, on-device actions, instant Free Guest Mode, and Strawberry Pro — built natively for Android.",
+    images: [`${SITE_URL}/opengraph-image`],
   },
   icons: {
     icon: "/favicon.ico",
@@ -59,21 +70,47 @@ export const metadata: Metadata = {
 
 const appJsonLd = {
   "@context": "https://schema.org",
-  "@type": "MobileApplication",
+  "@type": "SoftwareApplication",
+  "@id": `${SITE_URL}/#app`,
   name: "Strawberry: AI Voice Assistant",
   operatingSystem: "Android 8.0+",
   applicationCategory: "ProductivityApplication",
   url: SITE_URL,
-  downloadUrl: playStoreUrl("jsonld"),
-  installUrl: playStoreUrl("jsonld"),
+  downloadUrl: playStoreUrl({
+    source: "strawberry_li",
+    medium: "jsonld",
+    campaign: "website",
+  }),
+  installUrl: playStoreUrl({
+    source: "strawberry_li",
+    medium: "jsonld",
+    campaign: "website",
+  }),
   softwareVersion: "2.0.2",
   description:
-    "Hands-free AI voice assistant for Android with natural HD streaming voices, Bluetooth Car Mode, on-device voice actions, photo Q&A, and instant Free Guest Mode.",
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD",
-  },
+    "Hands-free AI voice assistant for Android with natural HD streaming voices, Bluetooth Car Mode, on-device voice actions, photo Q&A, instant Free Guest Mode, and Strawberry Pro.",
+  offers: [
+    {
+      "@type": "Offer",
+      name: "Strawberry Free",
+      price: "0",
+      priceCurrency: "EUR",
+      url: `${SITE_URL}/download`,
+    },
+    {
+      "@type": "Offer",
+      name: PRO_PLAN.name,
+      price: PRO_PLAN.price,
+      priceCurrency: PRO_PLAN.currency,
+      url: `${SITE_URL}/pro`,
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: PRO_PLAN.price,
+        priceCurrency: PRO_PLAN.currency,
+        billingDuration: "P1M",
+      },
+    },
+  ],
   screenshot: [
     `${SITE_URL}/screens/home.png`,
     `${SITE_URL}/screens/reply.png`,
@@ -82,6 +119,7 @@ const appJsonLd = {
   featureList: [
     "Instant Free Guest Mode with no account required",
     "46 natural HD streaming voices with speed control",
+    "Strawberry Pro: 15× HD streaming voice, flagship Pro AI, and live web search",
     "Bluetooth Car Mode for hands-free driving",
     "Set as Android default digital assistant",
     "On-device timers, alarms, navigation, media and app launch",
@@ -111,7 +149,6 @@ export default function RootLayout({
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'G-8TWQ495DE6');
-            gtag('config', 'G-N8MN9JKYP3');
           `}
         </Script>
       </head>

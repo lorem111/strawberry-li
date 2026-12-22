@@ -10,13 +10,17 @@ export default function CTA() {
             Upgrade your Android voice assistant today.
           </h2>
           <p className="mt-3 text-base text-zinc-400">
-            Free to start right away with Guest Mode. Set Strawberry as your default assistant in 30
-            seconds.
+            Start free right away in Guest Mode, or claim your Christmas 2026 Strawberry Pro offer
+            inside the app.
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
-            href={playStoreUrl("bottom_cta")}
+            href={playStoreUrl({
+              source: "strawberry_li",
+              medium: "bottom_cta",
+              campaign: "website",
+            })}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-full bg-[#FF5C6C] px-7 py-3.5 text-sm font-semibold text-black transition-transform hover:scale-105"
@@ -24,10 +28,10 @@ export default function CTA() {
             Install from Google Play
           </a>
           <Link
-            href="/download"
+            href="/pro"
             className="rounded-full border border-white/15 bg-black px-6 py-3.5 text-sm font-medium text-white hover:border-white/30"
           >
-            QR Code &amp; Setup
+            Explore Pro
           </Link>
         </div>
       </div>

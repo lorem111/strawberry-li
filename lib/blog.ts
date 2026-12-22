@@ -8,6 +8,8 @@ export interface Post {
   title: string;
   description: string;
   date: string;
+  updated?: string;
+  image?: string;
   content: string;
 }
 
@@ -15,6 +17,8 @@ interface FrontMatter {
   title?: string;
   description?: string;
   date?: string;
+  updated?: string;
+  image?: string;
   slug?: string;
 }
 
@@ -67,10 +71,12 @@ export function getAllPosts(): Post[] {
         title: data.title || slug,
         description: data.description || "",
         date: data.date || "",
+        updated: data.updated,
+        image: data.image,
         content,
       };
     })
-    .sort((a, b) => (a.date > b.date ? -1 : 1));
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 
   return posts;
 }

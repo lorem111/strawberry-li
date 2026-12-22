@@ -11,6 +11,7 @@ export default function Navbar() {
   const navLinks = [
     { name: "Features", href: "/#features" },
     { name: "Voices", href: "/#voices" },
+    { name: "Pro", href: "/pro" },
     { name: "Car Mode", href: "/car-mode-voice-ai" },
     { name: "Default Assistant", href: "/replace-google-assistant" },
     { name: "Blog", href: "/blog" },
@@ -38,7 +39,11 @@ export default function Navbar() {
 
         <div className="hidden md:flex md:items-center md:gap-3">
           <a
-            href={playStoreUrl("navbar_cta")}
+            href={playStoreUrl({
+              source: "strawberry_li",
+              medium: "navbar_cta",
+              campaign: "website",
+            })}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-black transition-transform hover:scale-105"
@@ -52,13 +57,18 @@ export default function Navbar() {
           className="inline-flex items-center justify-center rounded-full p-2 text-zinc-300 md:hidden"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label="Toggle menu"
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-navigation"
         >
           {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {isMobileMenuOpen && (
-        <div className="border-b border-white/10 bg-black px-6 pb-6 pt-2 md:hidden">
+        <div
+          id="mobile-navigation"
+          className="border-b border-white/10 bg-black px-6 pb-6 pt-2 md:hidden"
+        >
           <div className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <Link
@@ -71,7 +81,11 @@ export default function Navbar() {
               </Link>
             ))}
             <a
-              href={playStoreUrl("navbar_mobile_cta")}
+              href={playStoreUrl({
+                source: "strawberry_li",
+                medium: "navbar_mobile_cta",
+                campaign: "website",
+              })}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-3 rounded-full bg-white px-4 py-2.5 text-center text-sm font-semibold text-black"

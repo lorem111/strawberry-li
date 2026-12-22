@@ -1,46 +1,91 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createLead } from "@/lib/db";
-import { sendEmail } from "@/lib/email";
-import { newsletterEmail } from "@/lib/emails/newsletter";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function POST(request: NextRequest) {
+  let body: unknown;
   try {
-    const body = await request.json();
-    const { email } = body;
+    body = await request.json();
+  } catch {
+    return NextResponse.json(
+      { error: "Invalid request body" },
+      { status: 400 }
+    );
+  }
 
-    if (!email || typeof email !== "string") {
-      return NextResponse.json(
-        { error: "Email is required" },
-        { status: 400 }
-      );
-    }
+  const rawEmail =
+    typeof body === "object" && body !== null && "email" in body
+      ? (body as { email?: unknown }).email
+      : undefined;
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return NextResponse.json(
-        { error: "Invalid email format" },
-        { status: 400 }
-      );
-    }
+  if (!rawEmail || typeof rawEmail !== "string") {
+    return NextResponse.json(
+      { error: "Email is required" },
+      { status: 400 }
+    );
+  }
 
-    const leadId = await createLead(email, "newsletter");
+  const email = rawEmail.trim().toLowerCase();
 
-    await sendEmail({
-      to: email,
-      subject: "Welcome to VoiceAssist!",
-      html: newsletterEmail(),
+  if (email.length > 254 || !EMAIL_REGEX.test(email)) {
+    return NextResponse.json(
+      { error: "Please enter a valid email address" },
+      { status: 400 }
+    );
+  }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    return NextResponse.json(
+      { error: "Newsletter signups are temporarily unavailable. Please try again later." },
+      { status: 503 }
+    );
+  }
+
+  const audienceId = process.env.RESEND_AUDIENCE_ID?.trim();
+  const endpoint = audienceId
+    ? `https://api.resend.com/audiences/${encodeURIComponent(audienceId)}/contacts`
+    : "https://api.resend.com/contacts";
+
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email,
+        unsubscribed: false,
+      }),
     });
+
+    if (!response.ok) {
+      // Treat already-subscribed conflict cleanly if Resend returns 409
+      if (response.status === 409) {
+        return NextResponse.json({
+          success: true,
+          message: "You're already subscribed to Strawberry updates.",
+        });
+      }
+
+      return NextResponse.json(
+        { error: "Unable to complete subscription right now. Please try again shortly." },
+        { status: 502 }
+      );
+    }
+
+    const data = (await response.json()) as { id?: string };
 
     return NextResponse.json({
       success: true,
-      message: "Successfully subscribed",
-      id: leadId,
+      message: "Subscribed to Strawberry release notes and Android updates.",
+      id: data.id,
     });
-  } catch (error) {
-    console.error("Subscribe error:", error);
+  } catch {
     return NextResponse.json(
-      { error: "Failed to subscribe" },
-      { status: 500 }
+      { error: "Unable to reach our subscription service. Please try again shortly." },
+      { status: 502 }
     );
   }
 }

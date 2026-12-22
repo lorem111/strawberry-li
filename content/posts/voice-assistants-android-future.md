@@ -1,7 +1,8 @@
 ---
 title: Voice Assistants for Android in 2026: What Actually Works Hands-Free
 description: Practical Android hands-free workflows that actually stick — replacing your default assistant, Bluetooth HFP Car Mode, offline action fast-paths, and local-first privacy.
-date: 2026-12-22
+date: 2026-12-18
+updated: 2026-12-22
 slug: voice-assistants-android-future
 ---
 

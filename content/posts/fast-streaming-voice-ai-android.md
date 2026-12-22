@@ -2,7 +2,8 @@
 title: Architecting Low-Latency Voice AI on Android (STT, Streaming TTS & Failover)
 description: Engineering notes from building Strawberry 2.0: cutting time-to-first-audio on Android, handling Bluetooth HFP/SCO routing, and surviving spotty mobile networks.
 date: 2026-12-22
-slug: getting-started-gemini-api-voice
+updated: 2026-12-22
+slug: fast-streaming-voice-ai-android
 ---
 
 When you build a voice assistant for real Android phones — not a desktop demo on gigabit fiber — **time-to-first-audio** is the only metric users actually feel. If a spoken reply takes 4 seconds to start, people stop talking to the phone and go back to typing.
@@ -11,7 +12,7 @@ Here is the real architecture we landed on while shipping Strawberry 2.0 across 
 
 ## 1. Stream Sentence-by-Sentence, Never Wait for Full Completion
 
-Waiting for an LLM to finish generating a 120-word answer before synthesizing audio adds 2–4 seconds of dead silence. Instead, Strawberry pipelines the response:
+Waiting for an AI model to finish generating a 120-word answer before synthesizing audio adds 2–4 seconds of dead silence. Instead, Strawberry pipelines the response:
 
 - As tokens stream in, a lightweight sentence boundary splitter flushes the first complete clause immediately to our streaming HD voice engine (46 voices, adjustable 0.75x–1.50x playback speed).
 - Spoken playback begins while the rest of the answer is still generating, cutting perceived latency down to human conversational timing.
@@ -33,4 +34,4 @@ Just as importantly, mobile networks drop. Whenever streaming HD audio times out
 
 ## Try It Yourself on Android
 
-Want to test how fast native streaming voice feels on your own phone or car stereo? Install Strawberry 2.0 from our [Download page](/download) (starts instantly in [Free Guest Mode](/voice-assistant-without-login)) or bind it to your power button with our [Replace Google Assistant guide](/replace-google-assistant).
+Want to test how fast native streaming voice feels on your own phone or car stereo? Install Strawberry 2.0 from our [Download page](/download) (starts instantly in [Free Guest Mode](/voice-assistant-without-login)), explore [Strawberry Pro](/pro) for 15× HD voice streaming and live web search, or bind it to your power button with our [Replace Google Assistant guide](/replace-google-assistant).

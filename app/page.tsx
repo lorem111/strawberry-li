@@ -2,26 +2,28 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Features from "@/components/Features";
 import VoiceShowcase from "@/components/VoiceShowcase";
+import Pricing from "@/components/Pricing";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
+import { PRIVACY_DISCLOSURE } from "@/lib/plans";
 import Link from "next/link";
 
 const FAQS = [
   {
     q: "Do I need an account to try Strawberry?",
-    a: "No. Strawberry includes instant Free Guest Mode so you can speak, type, and try on-device actions immediately without signing in. Sign in with Google anytime to unlock 46 HD streaming voices and faster responses.",
+    a: "No. Strawberry includes instant Free Guest Mode so you can speak, type, and run on-device actions right away using your device's voice. Sign in with Google anytime for 46 HD streaming voices, or upgrade to Strawberry Pro (€4.99/month) for 15× HD voice usage, flagship Pro AI, and live web search.",
   },
   {
     q: "Can Strawberry replace Google Assistant on Android?",
-    a: "Yes. Open Strawberry Settings → Set as Default Assistant (or Android Settings → Default apps → Digital assistant app) to launch Strawberry from your power button or home corner swipe.",
+    a: "Yes. Open Strawberry Settings → Set as Default Assistant (or Android Settings → Default apps → Digital assistant app) to launch Strawberry from your power button or home corner swipe on supported Android phones.",
   },
   {
     q: "Does Strawberry work hands-free in my car over Bluetooth?",
-    a: "Yes. Car Mode is built for Bluetooth hands-free audio, continuous voice loops, and pure black OLED readability so you can talk safely without staring at your screen.",
+    a: "Yes. Car Mode is designed to reduce screen interaction over Bluetooth hands-free audio, with continuous voice loops and pure black OLED readability. Set up Car Mode while parked and use it only when road conditions and local laws permit.",
   },
   {
-    q: "Are my conversations stored on your servers?",
-    a: "No. Your chat history and attached photos stay stored locally on your Android device and can be deleted anytime inside the app.",
+    q: "How does Strawberry handle my privacy and chat history?",
+    a: `${PRIVACY_DISCLOSURE} You can delete your local chat history and memories inside the app at any time.`,
   },
 ];
 
@@ -50,6 +52,7 @@ export default function Home() {
         <Hero />
         <Features />
         <VoiceShowcase />
+        <Pricing />
 
         {/* Use-Case Guide Links (Internal SEO Hub) */}
         <section className="border-t border-white/10 bg-black px-6 py-20">
@@ -73,7 +76,7 @@ export default function Home() {
               >
                 <h3 className="text-base font-semibold text-white">Hands-Free Car Mode AI</h3>
                 <p className="mt-2 text-sm text-zinc-400">
-                  Eyes-free Bluetooth voice loops, glare-free OLED UI, and voice navigation triggers.
+                  Bluetooth voice loops, dark OLED UI, and hands-free voice navigation triggers.
                 </p>
               </Link>
               <Link
@@ -82,7 +85,7 @@ export default function Home() {
               >
                 <h3 className="text-base font-semibold text-white">Try Without Sign-In</h3>
                 <p className="mt-2 text-sm text-zinc-400">
-                  Instant Free Guest Mode with local-only chat history — zero account friction.
+                  Instant Free Guest Mode with local chat history — zero account friction.
                 </p>
               </Link>
               <Link

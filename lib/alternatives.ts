@@ -41,7 +41,7 @@ export const ALTERNATIVES: readonly AlternativeSpec[] = [
       { feature: "Bluetooth Car Mode (HFP/SCO Loop)", strawberry: "Dedicated hands-free loop + pure OLED UI", competitor: "Android Auto / Driving Mode" },
       { feature: "On-Device Timers, Alarms, Maps & Media", strawberry: "Yes (fast offline router)", competitor: "Yes" },
       { feature: "Voice Selection & Speed Control", strawberry: "46 HD streaming voices + 0.75x–1.50x + offline fallback", competitor: "Limited system voices" },
-      { feature: "Chat History Storage", strawberry: "Local-only on device", competitor: "Cloud-synced to Google account" },
+      { feature: "Chat History Storage", strawberry: "Stored locally on device (encrypted AI requests)", competitor: "Cloud-synced to Google account" },
       { feature: "Smart Home / Google Home Routines", strawberry: "Not built-in", competitor: "Deep native Google Home integration" },
     ],
     chooseStrawberry: [
@@ -82,7 +82,7 @@ export const ALTERNATIVES: readonly AlternativeSpec[] = [
     rows: [
       { feature: "Try Without Signing In", strawberry: "Yes — instant Free Guest Mode", competitor: "Requires Google account" },
       { feature: "Default Android Assistant Support", strawberry: "Yes (power button + widget + QS tile)", competitor: "Yes (replaces Google Assistant)" },
-      { feature: "Chat & Photo History Storage", strawberry: "Local-only on your Android device", competitor: "Stored in Google account / Gemini Apps Activity" },
+      { feature: "Chat & Photo History Storage", strawberry: "Stored locally on device (encrypted AI requests)", competitor: "Stored in Google account / Gemini Apps Activity" },
       { feature: "HD Voices & Playback Speed", strawberry: "46 HD voices + 0.75x–1.50x + offline failover", competitor: "10 preset voices" },
       { feature: "Dedicated Bluetooth Car Mode", strawberry: "Yes — HFP/SCO routing + auto-listen loop", competitor: "General live voice session" },
       { feature: "Offline Voice & Action Failover", strawberry: "Automatic fallback to device TTS + offline actions", competitor: "Requires live network connection" },
@@ -101,7 +101,7 @@ export const ALTERNATIVES: readonly AlternativeSpec[] = [
     faqs: [
       {
         q: "How is Strawberry's privacy model different from Gemini Live?",
-        a: "Strawberry stores your conversation history and attached photos locally on your Android device and lets you run without creating an account in Free Guest Mode.",
+        a: "Strawberry stores your conversation history, memories, and attached photos locally on your Android device, while voice and AI requests are processed over encrypted connections without using your chats for ad targeting. You can also start without an account in Free Guest Mode.",
       },
       {
         q: "What happens if my signal drops mid-commute?",
@@ -162,8 +162,8 @@ export const ALTERNATIVES: readonly AlternativeSpec[] = [
       { feature: "Bluetooth Car Mode & Driving Loop", strawberry: "Dedicated HFP/SCO Car Mode + OLED night UI", competitor: "General assistant overlay" },
       { feature: "Voice Options & Speed Control", strawberry: "46 HD voices + 0.75x–1.50x + offline failover", competitor: "Standard TTS voices" },
       { feature: "On-Device Offline Action Fast-Path", strawberry: "Instant local timers, alarms, media & Maps", competitor: "Cloud-dependent assistant routing" },
-      { feature: "Chat History Storage", strawberry: "Local-only on Android device", competitor: "Cloud-stored Perplexity threads" },
-      { feature: "Web Citation Research Threads", strawberry: "Concise spoken answers", competitor: "Deep multi-source cited research UI" },
+      { feature: "Chat History Storage", strawberry: "Stored locally on device (encrypted AI requests)", competitor: "Cloud-stored Perplexity threads" },
+      { feature: "Web Search & Citations", strawberry: "Concise spoken answers + Live Web Search on Pro", competitor: "Deep multi-source cited research UI" },
     ],
     chooseStrawberry: [
       "You want spoken-first replies designed for ears (not dense citation cards meant for reading).",

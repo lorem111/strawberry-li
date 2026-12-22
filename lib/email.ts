@@ -4,11 +4,55 @@ interface SendEmailParams {
   html: string;
 }
 
-export async function sendEmail({ to, subject, html }: SendEmailParams): Promise<{ success: boolean; id?: string; error?: string }> {
-  // Mock email for v1 - just log to console
-  console.log("[Mock Email] Would send to:", to);
-  console.log("[Mock Email] Subject:", subject);
-  return { success: true, id: "mock-" + Date.now() };
+interface SendEmailResult {
+  success: boolean;
+  id?: string;
+  error?: string;
 }
 
-export const isMockEmail = true;
+const DEFAULT_FROM = "Strawberry <hello@strawberry.li>";
+
+export async function sendEmail({
+  to,
+  subject,
+  html,
+}: SendEmailParams): Promise<SendEmailResult> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    return {
+      success: false,
+      error: "Email service is not configured",
+    };
+  }
+
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: process.env.RESEND_FROM_EMAIL || DEFAULT_FROM,
+        to: [to],
+        subject,
+        html,
+      }),
+    });
+
+    if (!response.ok) {
+      return {
+        success: false,
+        error: `Email delivery failed (${response.status})`,
+      };
+    }
+
+    const data = (await response.json()) as { id?: string };
+    return { success: true, id: data.id };
+  } catch {
+    return {
+      success: false,
+      error: "Email delivery request failed",
+    };
+  }
+}

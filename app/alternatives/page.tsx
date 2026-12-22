@@ -1,17 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CTA from "@/components/CTA";
 import { ALTERNATIVES } from "@/lib/alternatives";
 import { SITE_URL } from "@/lib/links";
+import { createSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = createSeo({
   title: "Strawberry Alternatives & Comparisons (Android Voice AI)",
   description:
-    "Side-by-side comparisons of Strawberry 2.0 vs Google Assistant, Gemini Live, ChatGPT Voice, and Perplexity Assistant on Android — hands-free Car Mode, privacy, and default assistant support.",
-  alternates: { canonical: "/alternatives" },
-};
+    "Side-by-side comparisons of Strawberry 2.0 vs Google Assistant, Gemini Live, ChatGPT Voice, and Perplexity Assistant on Android — hands-free Car Mode, privacy, Pro pricing, and default assistant support.",
+  path: "/alternatives",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -57,9 +57,9 @@ export default function AlternativesIndexPage() {
           How Strawberry compares to other Android voice assistants
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-          Every assistant makes different tradeoffs between cloud ecosystem lock-in, hands-free driving,
-          local privacy, and OS-level device actions. Here is where Strawberry wins — and when you
-          should stick with the alternative.
+          Every assistant makes different tradeoffs between cloud ecosystem lock-in, hands-free
+          driving, local chat storage, and OS-level device actions. Here is where Strawberry wins —
+          and when you should stick with the alternative.
         </p>
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -72,7 +72,7 @@ export default function AlternativesIndexPage() {
               <span className="text-xs font-semibold uppercase tracking-wider text-[#FF5C6C]">
                 vs {item.competitor}
               </span>
-              <h2 className="mt-2 text-2xl font-bold text-white group-hover:text-[#FF5C6C] transition-colors">
+              <h2 className="mt-2 text-2xl font-bold text-white transition-colors group-hover:text-[#FF5C6C]">
                 {item.h1}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400">{item.verdict}</p>

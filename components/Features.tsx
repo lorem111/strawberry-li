@@ -1,16 +1,17 @@
 import { Car, Image as ImageIcon, Mic, ShieldCheck, Smartphone, Zap } from "lucide-react";
+import { PRIVACY_DISCLOSURE } from "@/lib/plans";
 
 const features = [
   {
     title: "Instant Free Guest Mode",
     description:
-      "Open Strawberry and start talking in 2 seconds — no account, no credit card, no setup wall. Sign in with Google anytime for HD streaming voices.",
+      "Open Strawberry and start talking right away — no account, no credit card, no setup wall. Sign in with Google anytime to try 46 HD streaming voices.",
     icon: Zap,
   },
   {
     title: "Bluetooth Car Mode",
     description:
-      "Built for eyes-free driving and earbuds. Pure black OLED interface with zero night glare, continuous hands-free loops, and Bluetooth HFP support.",
+      "Designed to reduce screen interaction over car Bluetooth and earbuds. Pure black OLED interface helps cut night glare, with continuous hands-free loops and HFP support.",
     icon: Car,
   },
   {
@@ -32,9 +33,8 @@ const features = [
     icon: ImageIcon,
   },
   {
-    title: "Local-First Privacy",
-    description:
-      "Your chat history stays stored locally on your Android device — never logged on our servers. Delete chats or your account anytime.",
+    title: "Local Storage & Encrypted Processing",
+    description: PRIVACY_DISCLOSURE,
     icon: ShieldCheck,
   },
 ];
@@ -51,8 +51,8 @@ export default function Features() {
             Fast like a utility. Smart like a frontier assistant.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-zinc-400">
-            Designed around pure OLED minimalism and sub-second voice turnaround — no clutter, no
-            bloated feeds, no fighting your phone while driving or walking.
+            Designed around pure OLED minimalism and fast streaming voice turnaround — no clutter,
+            no bloated feeds, and fewer taps when your hands are busy.
           </p>
         </div>
 
@@ -65,7 +65,7 @@ export default function Features() {
                 className="rounded-2xl border border-white/10 bg-[#121214] p-7 transition-colors hover:border-[#FF5C6C]/40"
               >
                 <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#1C1C20] text-[#FF5C6C]">
-                  <Icon className="h-5 w-5" />
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h3 className="text-lg font-semibold text-white">{feature.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-400">{feature.description}</p>

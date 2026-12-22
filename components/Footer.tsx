@@ -3,32 +3,45 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { DISCORD_INVITE_URL } from "@/lib/links";
+import { PRIVACY_DISCLOSURE } from "@/lib/plans";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [feedback, setFeedback] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+    if (!email.trim()) return;
 
     setStatus("loading");
+    setFeedback("");
     try {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email: email.trim() }),
       });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        message?: string;
+        error?: string;
+      };
 
       if (res.ok) {
         setStatus("success");
+        setFeedback(
+          data.message || "You're subscribed to Strawberry release notes and Android updates."
+        );
         setEmail("");
       } else {
         setStatus("error");
+        setFeedback(data.error || "Something went wrong. Please try again.");
       }
     } catch {
       setStatus("error");
+      setFeedback("Unable to connect right now. Please try again.");
     }
   };
 
@@ -42,13 +55,12 @@ export default function Footer() {
               <span className="text-lg font-bold tracking-tight text-white">Strawberry</span>
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-zinc-400">
-              Fast, hands-free AI voice assistant built natively for Android. Pure OLED minimalism,
-              natural voices, and local-first privacy.
+              Hands-free AI voice assistant built natively for Android. {PRIVACY_DISCLOSURE}
             </p>
           </div>
 
           <div className="md:col-span-2">
-            <h4 className="mb-4 text-xs font-semibold uppercase tracking-widest text-zinc-500">
+            <h4 className="mb-4 text-xs font-semibold uppercase tracking-widest text-zinc-400">
               Guides
             </h4>
             <nav className="flex flex-col gap-3 text-sm">
@@ -58,7 +70,10 @@ export default function Footer() {
               <Link href="/car-mode-voice-ai" className="text-zinc-400 hover:text-white">
                 Car Mode Voice AI
               </Link>
-              <Link href="/voice-assistant-without-login" className="text-zinc-400 hover:text-white">
+              <Link
+                href="/voice-assistant-without-login"
+                className="text-zinc-400 hover:text-white"
+              >
                 No-Login Guest Mode
               </Link>
               <Link href="/download" className="text-zinc-400 hover:text-white">
@@ -71,10 +86,16 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-2">
-            <h4 className="mb-4 text-xs font-semibold uppercase tracking-widest text-zinc-500">
-              Resources
+            <h4 className="mb-4 text-xs font-semibold uppercase tracking-widest text-zinc-400">
+              Product
             </h4>
             <nav className="flex flex-col gap-3 text-sm">
+              <Link href="/pro" className="text-zinc-400 hover:text-white">
+                Strawberry Pro
+              </Link>
+              <Link href="/christmas-2026" className="text-zinc-400 hover:text-white">
+                Christmas 2026 Offer
+              </Link>
               <Link href="/blog" className="text-zinc-400 hover:text-white">
                 Blog
               </Link>
@@ -89,27 +110,32 @@ export default function Footer() {
               >
                 Discord
               </a>
-              <a
-                href="https://github.com/lorem111/strawberry-voice"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-zinc-400 hover:text-white"
-              >
-                GitHub
-              </a>
             </nav>
           </div>
 
           <div className="md:col-span-4">
-            <h4 className="mb-4 text-xs font-semibold uppercase tracking-widest text-zinc-500">
+            <h4 className="mb-2 text-xs font-semibold uppercase tracking-widest text-zinc-400">
               Release Updates
             </h4>
+            <p className="mb-4 text-xs leading-relaxed text-zinc-400">
+              Get release notes, new voices, and Android updates. Unsubscribe anytime.
+            </p>
             {status === "success" ? (
-              <p className="text-sm text-emerald-400">You&apos;re on the list!</p>
+              <p role="status" aria-live="polite" className="text-sm text-emerald-400">
+                {feedback}
+              </p>
             ) : (
               <form className="flex flex-col gap-2.5 sm:flex-row" onSubmit={handleSubmit}>
+                <label htmlFor="newsletter-email" className="sr-only">
+                  Email address for Strawberry release notes and Android updates
+                </label>
                 <input
+                  id="newsletter-email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
+                  required
+                  aria-label="Email address for Strawberry release notes and Android updates"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@domain.com"
@@ -121,17 +147,19 @@ export default function Footer() {
                   disabled={status === "loading"}
                   className="shrink-0 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black hover:bg-zinc-200 disabled:opacity-50"
                 >
-                  {status === "loading" ? "..." : "Join"}
+                  {status === "loading" ? "..." : "Subscribe"}
                 </button>
               </form>
             )}
             {status === "error" && (
-              <p className="mt-2 text-xs text-red-400">Something went wrong. Please try again.</p>
+              <p role="status" aria-live="polite" className="mt-2 text-xs text-red-400">
+                {feedback}
+              </p>
             )}
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-zinc-500 md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-zinc-400 md:flex-row">
           <span>&copy; {currentYear} Strawberry. All rights reserved.</span>
           <div className="flex gap-6">
             <Link href="/privacy" className="hover:text-white">
