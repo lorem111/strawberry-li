@@ -57,7 +57,7 @@ export default function Home() {
             <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Explore how people use Strawberry every day
             </h2>
-            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
               <Link
                 href="/replace-google-assistant"
                 className="rounded-2xl border border-white/10 bg-[#121214] p-6 transition-colors hover:border-[#FF5C6C]/50"
@@ -83,6 +83,15 @@ export default function Home() {
                 <h3 className="text-base font-semibold text-white">Try Without Sign-In</h3>
                 <p className="mt-2 text-sm text-zinc-400">
                   Instant Free Guest Mode with local-only chat history — zero account friction.
+                </p>
+              </Link>
+              <Link
+                href="/alternatives"
+                className="rounded-2xl border border-white/10 bg-[#121214] p-6 transition-colors hover:border-[#FF5C6C]/50"
+              >
+                <h3 className="text-base font-semibold text-white">Compare Voice Assistants</h3>
+                <p className="mt-2 text-sm text-zinc-400">
+                  Side-by-side vs Google Assistant, Gemini Live, ChatGPT Voice &amp; Perplexity.
                 </p>
               </Link>
             </div>

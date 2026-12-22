@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { getAllSlugs } from "@/lib/blog";
+import { ALTERNATIVES } from "@/lib/alternatives";
 import { SITE_URL } from "@/lib/links";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -37,6 +38,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.85,
     },
+    {
+      url: `${SITE_URL}/alternatives`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    ...ALTERNATIVES.map((a) => ({
+      url: `${SITE_URL}/alternatives/${a.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
     {
       url: `${SITE_URL}/get-started`,
       lastModified: now,

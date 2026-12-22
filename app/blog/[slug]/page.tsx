@@ -1,7 +1,10 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import { getAllSlugs, getPostBySlug } from "@/lib/blog";
+import { SITE_URL, playStoreUrl } from "@/lib/links";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -20,10 +23,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Post Not Found" };
   }
 
+  const canonical = `${SITE_URL}/blog/${post.slug}`;
   return {
     title: post.title,
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: {
+      type: "article",
+      url: canonical,
+      title: post.title,
+      description: post.description,
+      publishedTime: post.date,
+      modifiedTime: post.date,
+    },
   };
 }
 
@@ -45,16 +57,32 @@ function MarkdownContent({ content }: { content: string }) {
       if (boldMatch && (!linkMatch || (boldMatch.index ?? 0) < (linkMatch.index ?? 0))) {
         const beforeBold = remaining.slice(0, boldMatch.index);
         if (beforeBold) parts.push(beforeBold);
-        parts.push(<strong key={key++}>{boldMatch[1]}</strong>);
+        parts.push(<strong key={key++} className="text-white font-semibold">{boldMatch[1]}</strong>);
         remaining = remaining.slice((boldMatch.index ?? 0) + boldMatch[0].length);
       } else if (linkMatch) {
         const beforeLink = remaining.slice(0, linkMatch.index);
         if (beforeLink) parts.push(beforeLink);
-        parts.push(
-          <a key={key++} href={linkMatch[2]} className="text-[var(--primary)] hover:underline" target="_blank" rel="noopener noreferrer">
-            {linkMatch[1]}
-          </a>
-        );
+        const href = linkMatch[2];
+        const isInternal = href.startsWith("/");
+        if (isInternal) {
+          parts.push(
+            <Link key={key++} href={href} className="text-[#FF5C6C] hover:underline">
+              {linkMatch[1]}
+            </Link>
+          );
+        } else {
+          parts.push(
+            <a
+              key={key++}
+              href={href}
+              className="text-[#FF5C6C] hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {linkMatch[1]}
+            </a>
+          );
+        }
         remaining = remaining.slice((linkMatch.index ?? 0) + linkMatch[0].length);
       } else {
         parts.push(remaining);
@@ -68,7 +96,7 @@ function MarkdownContent({ content }: { content: string }) {
   const flushList = () => {
     if (listItems.length > 0) {
       elements.push(
-        <ul key={elements.length} className="list-disc list-inside mb-4 text-[var(--muted)] space-y-1">
+        <ul key={elements.length} className="list-disc list-inside mb-5 text-zinc-300 space-y-2">
           {listItems.map((item, i) => (
             <li key={i}>{processInline(item)}</li>
           ))}
@@ -85,14 +113,14 @@ function MarkdownContent({ content }: { content: string }) {
     if (line.startsWith("### ")) {
       flushList();
       elements.push(
-        <h3 key={i} className="text-xl font-semibold text-[var(--foreground)] mt-8 mb-4">
+        <h3 key={i} className="text-xl font-semibold text-white mt-8 mb-3">
           {processInline(line.slice(4))}
         </h3>
       );
     } else if (line.startsWith("## ")) {
       flushList();
       elements.push(
-        <h2 key={i} className="text-2xl font-bold text-[var(--foreground)] mt-8 mb-4">
+        <h2 key={i} className="text-2xl font-bold text-white mt-10 mb-4">
           {processInline(line.slice(3))}
         </h2>
       );
@@ -104,7 +132,7 @@ function MarkdownContent({ content }: { content: string }) {
     } else {
       flushList();
       elements.push(
-        <p key={i} className="text-[var(--muted)] mb-4 leading-relaxed">
+        <p key={i} className="text-zinc-300 mb-4 leading-relaxed">
           {processInline(line)}
         </p>
       );
@@ -113,7 +141,7 @@ function MarkdownContent({ content }: { content: string }) {
 
   flushList();
 
-  return <div className="prose-invert">{elements}</div>;
+  return <div>{elements}</div>;
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
@@ -124,40 +152,97 @@ export default async function BlogPostPage({ params }: PageProps) {
     notFound();
   }
 
-  return (
-    <div className="min-h-screen bg-[var(--background)]">
-      <nav className="border-b border-[var(--muted)]/10 px-6 py-4">
-        <Link href="/blog" className="text-[var(--foreground)] font-semibold hover:text-[var(--primary)]">
-          ← Back to Blog
-        </Link>
-      </nav>
+  const canonical = `${SITE_URL}/blog/${post.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: post.title,
+        description: post.description,
+        datePublished: post.date,
+        dateModified: post.date,
+        url: canonical,
+        author: { "@type": "Organization", name: "Strawberry", url: SITE_URL },
+        publisher: { "@type": "Organization", name: "Strawberry", url: SITE_URL },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+          { "@type": "ListItem", position: 3, name: post.title, item: canonical },
+        ],
+      },
+    ],
+  };
 
-      <article className="max-w-3xl mx-auto px-6 py-16">
-        <header className="mb-12">
-          <time className="text-sm text-[var(--muted)]">{post.date}</time>
-          <h1 className="text-4xl font-bold text-[var(--foreground)] mt-4 mb-4">
+  return (
+    <div className="min-h-screen bg-black text-[#FAFAFA]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
+      <Navbar />
+
+      <article className="max-w-3xl mx-auto px-6 py-20">
+        <nav aria-label="Breadcrumb" className="text-xs text-zinc-500 mb-6 flex items-center gap-2">
+          <Link href="/" className="hover:text-white">Strawberry</Link>
+          <span>/</span>
+          <Link href="/blog" className="hover:text-white">Blog</Link>
+          <span>/</span>
+          <span className="text-[#FF5C6C] truncate">{post.title}</span>
+        </nav>
+
+        <header className="mb-10 pb-8 border-b border-white/10">
+          <time className="text-xs font-medium uppercase tracking-wider text-[#FF5C6C]">
+            Updated {post.date}
+          </time>
+          <h1 className="text-3xl sm:text-4xl font-bold text-white mt-3 mb-4 leading-tight">
             {post.title}
           </h1>
-          <p className="text-lg text-[var(--muted)]">{post.description}</p>
+          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">{post.description}</p>
         </header>
 
         <MarkdownContent content={post.content} />
 
-        <div className="mt-16 pt-8 border-t border-[var(--muted)]/10">
-          <h3 className="text-lg font-semibold text-[var(--foreground)] mb-4">
-            Try Strawberry
-          </h3>
-          <p className="text-[var(--muted)] mb-4">
-            Experience the future of voice AI on Android with our open-source assistant.
+        <section className="mt-14 rounded-3xl border border-white/10 bg-[#121214] p-7">
+          <h2 className="text-xl font-bold text-white">Try Strawberry 2.0 on Android</h2>
+          <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+            Instant Free Guest Mode with zero login required, 46 HD streaming voices, Bluetooth Car
+            Mode, and native Android Default Assistant support.
           </p>
-          <Link
-            href="/download"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--primary)] text-[var(--background)] rounded-full font-semibold hover:brightness-110 transition-all"
-          >
-            Get Strawberry on Android
-          </Link>
-        </div>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a
+              href={playStoreUrl(`blog_${post.slug}`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-black hover:scale-105 transition-transform"
+            >
+              Get Strawberry on Google Play
+            </a>
+            <Link
+              href="/download"
+              className="rounded-full border border-white/15 bg-[#161618] px-5 py-3 text-sm font-medium text-white"
+            >
+              Desktop QR Code
+            </Link>
+          </div>
+          <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap gap-4 text-xs text-zinc-400">
+            <Link href="/replace-google-assistant" className="text-[#FF5C6C] hover:underline">
+              Replace Google Assistant →
+            </Link>
+            <Link href="/car-mode-voice-ai" className="text-[#FF5C6C] hover:underline">
+              Car Mode Voice AI →
+            </Link>
+            <Link href="/alternatives" className="text-[#FF5C6C] hover:underline">
+              Compare vs Gemini &amp; ChatGPT →
+            </Link>
+          </div>
+        </section>
       </article>
+
+      <Footer />
     </div>
   );
 }

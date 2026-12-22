@@ -63,6 +63,9 @@ export default function Footer() {
               <Link href="/download" className="text-zinc-400 hover:text-white">
                 Download &amp; QR
               </Link>
+              <Link href="/alternatives" className="text-zinc-400 hover:text-white">
+                Comparisons
+              </Link>
             </nav>
           </div>
 
@@ -133,7 +136,7 @@ export default function Footer() {
             <Link href="/privacy" className="hover:text-white">
               Privacy Policy
             </Link>
-            <a href="mailto:kartnerhans@gmail.com" className="hover:text-white">
+            <a href="mailto:hello@strawberry.li" className="hover:text-white">
               Contact
             </a>
           </div>
