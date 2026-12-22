@@ -10,9 +10,8 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "Features", href: "/#features" },
-    { name: "Voices", href: "/voices" },
-    { name: "Pro", href: "/pro" },
     { name: "Blog", href: "/blog" },
+    { name: "Discord", href: "https://discord.gg/WFVZnBMzdc" },
     { name: "GitHub", href: "https://github.com/lorem111/strawberry-voice" },
   ];
 

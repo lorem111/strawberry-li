@@ -4,7 +4,7 @@ const features = [
   {
     title: "Voice First",
     description:
-      "Fast streaming speech with 46 natural voices and instant playback — start talking with zero sign-in.",
+      "Fast, natural streaming speech with low-latency playback — open the app and start talking.",
     icon: Mic,
   },
   {

@@ -1,12 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
 import HeroVoiceSample from "@/components/HeroVoiceSample";
 import { PUBLISHED_ANDROID_VERSION, playStoreUrl } from "@/lib/links";
-import { isChristmasOfferActive } from "@/lib/promo";
 
 export default function Hero() {
-  const christmasActive = isChristmasOfferActive();
-
   return (
     <section className="relative flex min-h-[calc(100vh-4rem)] w-full flex-col items-center justify-center overflow-hidden bg-[#050507] py-20 font-sans">
       {/* Ambient Glow */}
@@ -50,24 +46,14 @@ export default function Hero() {
 
       {/* Centered Editorial Copy */}
       <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center space-y-8 px-6 text-center">
-        {/* Version / Offer Pill */}
-        {christmasActive ? (
-          <Link
-            href="/christmas-2026"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 text-xs font-medium tracking-wide text-zinc-200 backdrop-blur-md transition-colors hover:border-[#FF5C6C]/50"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF5C6C] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF5C6C]" />
-            </span>
-            <span>v{PUBLISHED_ANDROID_VERSION} · 1 month Pro free →</span>
-          </Link>
-        ) : (
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 text-xs font-medium tracking-wide text-zinc-300 backdrop-blur-md">
-            <span className="h-2 w-2 rounded-full bg-[#FF5C6C]" />
-            <span>v{PUBLISHED_ANDROID_VERSION} Now Available</span>
-          </div>
-        )}
+        {/* Version Badge */}
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 text-xs font-medium tracking-wide text-zinc-300 backdrop-blur-md">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF5C6C] opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF5C6C]" />
+          </span>
+          <span className="uppercase">v{PUBLISHED_ANDROID_VERSION} Now Available</span>
+        </div>
 
         {/* Display Headline */}
         <h1 className="text-5xl font-bold tracking-tighter text-[#FAFAFA] leading-[1.06] md:text-7xl lg:text-8xl">
@@ -79,7 +65,7 @@ export default function Hero() {
 
         {/* Subheadline */}
         <p className="max-w-2xl text-lg leading-relaxed font-light text-zinc-400 md:text-xl">
-          The open-source Android assistant that actually does things. Natural streaming voices,
+          The open-source Android assistant that actually does things. Fast natural voice,
           hands-free car mode, and real device actions — no sign-in required.
         </p>
 
