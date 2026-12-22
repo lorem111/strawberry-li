@@ -7,9 +7,9 @@ import { SITE_URL, playStoreUrl } from "@/lib/links";
 import { createSeo } from "@/lib/seo";
 
 export const metadata = createSeo({
-  title: "Blog — Android Voice Assistant Guides & Updates",
+  title: "Blog — Android Voice Assistant Notes & Guides",
   description:
-    "Android voice assistant guides, Bluetooth Car Mode troubleshooting, power-button shortcuts, privacy notes, and practical ways to get more from Strawberry.",
+    "Engineering notes, Android setup guides, and thoughts on building a fast, local-first voice assistant.",
   path: "/blog",
 });
 
@@ -41,12 +41,12 @@ export default function BlogPage() {
 
       <main className="mx-auto max-w-4xl px-6 py-20">
         <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
-          Guides &amp; Engineering Notes
+          Notes &amp; Guides
         </p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">Blog</h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-400">
-          Android voice assistant guides, Bluetooth Car Mode troubleshooting, power-button
-          shortcuts, and practical ways to get more from Strawberry.
+          Notes from building Strawberry — low-latency voice on Android, Bluetooth car audio quirks,
+          local-first privacy, and practical guides for hands-free use.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -60,13 +60,13 @@ export default function BlogPage() {
             rel="noopener noreferrer"
             className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black transition-transform hover:scale-105"
           >
-            Get Strawberry Free
+            Get Strawberry on Google Play
           </a>
           <Link
             href="/pro"
             className="rounded-full border border-white/15 bg-[#121214] px-5 py-2.5 text-sm font-medium text-white hover:border-white/35"
           >
-            Explore Pro (€4.99/mo)
+            Strawberry Pro (€4.99/mo)
           </Link>
         </div>
 
@@ -87,7 +87,7 @@ export default function BlogPage() {
                   {post.description}
                 </p>
                 <span className="mt-4 inline-block text-sm font-medium text-[#FF5C6C]">
-                  Read article →
+                  Read post →
                 </span>
               </Link>
             </article>

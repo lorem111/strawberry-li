@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { DISCORD_INVITE_URL } from "@/lib/links";
 import { trackNewsletterSubscribe } from "@/lib/analytics";
-import { PRIVACY_DISCLOSURE } from "@/lib/plans";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -37,7 +36,7 @@ export default function Footer() {
           trackNewsletterSubscribe(window.location.pathname || "/");
         }
         setFeedback(
-          data.message || "You're subscribed to Strawberry release notes and Android updates."
+          data.message || "You're on the list. We'll only email when there's a real update."
         );
         setEmail("");
       } else {
@@ -46,7 +45,7 @@ export default function Footer() {
       }
     } catch {
       setStatus("error");
-      setFeedback("Unable to connect right now. Please try again.");
+      setFeedback("Couldn't connect right now. Try again in a moment.");
     }
   };
 
@@ -60,7 +59,8 @@ export default function Footer() {
               <span className="text-lg font-bold tracking-tight text-white">Strawberry</span>
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-zinc-400">
-              Hands-free AI voice assistant built natively for Android. {PRIVACY_DISCLOSURE}
+              A voice assistant built for Android. Chats stay on your phone, and we never use them
+              for ads.
             </p>
           </div>
 
@@ -123,10 +123,10 @@ export default function Footer() {
 
           <div className="md:col-span-4">
             <h4 className="mb-2 text-xs font-semibold uppercase tracking-widest text-zinc-400">
-              Release Updates
+              Updates
             </h4>
             <p className="mb-4 text-xs leading-relaxed text-zinc-400">
-              Get release notes, new voices, and Android updates. Unsubscribe anytime.
+              Occasional release notes when we ship new features or voices. Unsubscribe anytime.
             </p>
             {status === "success" ? (
               <p role="status" aria-live="polite" className="text-sm text-emerald-400">

@@ -16,31 +16,31 @@ import { createSeo } from "@/lib/seo";
 export const revalidate = 3600;
 
 export const metadata = createSeo({
-  title: "Strawberry Pro — 15× HD Streaming Voice, Flagship AI & Live Web Search",
+  title: "Strawberry Pro — 15× HD Voice, Pro AI & Live Web Search",
   description:
-    "Upgrade to Strawberry Pro for €4.99/month: 15× more HD streaming voice usage, flagship Pro AI, and live web search built natively for Android.",
+    "Strawberry Pro (€4.99/month) gives you 15× more HD voice usage, a stronger AI model, and live web search on Android.",
   path: "/pro",
 });
 
 function buildProFaqs(christmasActive: boolean) {
   return [
     {
-      q: "What is included in Strawberry Pro?",
-      a: "Strawberry Pro (€4.99/month) gives you 15× the Free plan's HD streaming voice allowance across all 46 natural voices, flagship Pro AI for deeper and faster spoken answers, and live web search for real-time facts, news, and weather.",
+      q: "What's included in Strawberry Pro?",
+      a: "For €4.99/month, you get 15× the Free plan's HD voice allowance across all 46 voices, our stronger Pro AI model, and live web search for current news, scores, and weather.",
     },
     {
-      q: "Can I try Strawberry before upgrading to Pro?",
+      q: "Can I try Strawberry before paying?",
       a: christmasActive
-        ? `Yes. Start immediately in Free Guest Mode without an account, or sign in with Google for free HD voice access. ${CHRISTMAS_2026_OFFER_COPY} ${FOUNDING_USER_OFFER_COPY}`
-        : "Yes. Start immediately in Free Guest Mode without an account, or sign in with Google for free HD voice access across all 46 voices before deciding whether to upgrade to Strawberry Pro (€4.99/month).",
+        ? `Yes. Open the app and talk right away in Guest Mode, or sign in with Google to try the HD voices for free. ${CHRISTMAS_2026_OFFER_COPY} ${FOUNDING_USER_OFFER_COPY}`
+        : "Yes. You can use Guest Mode without signing in, or sign in with Google to try all 46 HD voices on the free plan before deciding whether Pro (€4.99/month) is worth it for you.",
     },
     {
-      q: "How is Strawberry Pro billed and can I cancel anytime?",
-      a: "Subscriptions are billed monthly through Google Play (€4.99/month) and can be managed or canceled anytime in your Google Play subscription settings.",
+      q: "How does billing work, and can I cancel?",
+      a: "Pro is billed monthly through Google Play (€4.99/month). You can manage or cancel anytime from your Google Play subscription settings.",
     },
     {
-      q: "Does upgrading to Pro change how my chats are stored?",
-      a: "No. Your chat history and memories remain stored locally on your Android device. Voice, AI, and live web search requests are processed over encrypted connections without using your chats for ad targeting.",
+      q: "Does Pro change how my chats are stored?",
+      a: "No. Your chat history and memories stay locally on your phone. Voice, AI, and web search requests are sent over encrypted connections and aren't used for ad targeting.",
     },
   ];
 }
@@ -56,7 +56,7 @@ export default function ProPage() {
         "@type": "Product",
         name: PRO_PLAN.name,
         description:
-          "15× the Free plan's HD streaming voice allowance, flagship Pro AI, and live web search for Android.",
+          "15× the Free HD voice allowance, Pro AI model, and live web search on Android.",
         url: `${SITE_URL}/pro`,
         brand: { "@type": "Brand", name: "Strawberry" },
         offers: {
@@ -115,9 +115,9 @@ export default function ProPage() {
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-              Built for people who use Strawberry every day — on commutes, at home, and from the
-              power button. Get {PRO_PLAN.hdVoiceMultiplier}× more HD streaming voice, flagship Pro
-              AI, and live web search.
+              For people who use Strawberry every day — in the car, around the house, or from the
+              power button. You get {PRO_PLAN.hdVoiceMultiplier}× the free HD voice allowance, our
+              stronger AI model, and live web search.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -138,14 +138,14 @@ export default function ProPage() {
                   href="/christmas-2026"
                   className="rounded-full border border-white/15 bg-[#121214] px-6 py-3.5 text-sm font-medium text-white hover:border-white/35"
                 >
-                  See Christmas 2026 Offer
+                  Christmas 2026 offer
                 </Link>
               ) : (
                 <Link
                   href="/voices"
                   className="rounded-full border border-white/15 bg-[#121214] px-6 py-3.5 text-sm font-medium text-white hover:border-white/35"
                 >
-                  Preview 46 HD Voices
+                  Hear the voices
                 </Link>
               )}
             </div>
@@ -160,11 +160,11 @@ export default function ProPage() {
                 <Volume2 className="h-5 w-5" aria-hidden="true" />
               </div>
               <h2 className="text-xl font-bold text-white">
-                {PRO_PLAN.hdVoiceMultiplier}× HD Streaming Voice
+                {PRO_PLAN.hdVoiceMultiplier}× HD Voice Allowance
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                Talk through full commutes and long hands-free sessions across all 46 natural HD
-                voices with 15× the Free plan&apos;s streaming voice allowance.
+                Enough streaming voice time for daily commutes and longer hands-free chats across
+                all 46 voices.
               </p>
             </div>
 
@@ -172,10 +172,10 @@ export default function ProPage() {
               <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#1C1C20] text-[#FF5C6C]">
                 <Sparkles className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h2 className="text-xl font-bold text-white">Flagship Pro AI</h2>
+              <h2 className="text-xl font-bold text-white">Stronger Pro AI</h2>
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                Sharper reasoning, stronger follow-up memory, and clearer spoken explanations for
-                complex questions, photo analysis, and everyday planning.
+                Better reasoning, tighter follow-up context, and clearer spoken answers when
+                you&apos;re asking something tricky or sharing a photo.
               </p>
             </div>
 
@@ -185,8 +185,8 @@ export default function ProPage() {
               </div>
               <h2 className="text-xl font-bold text-white">Live Web Search</h2>
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                Ask about breaking news, store hours, sports scores, flight updates, or current
-                prices and hear up-to-date answers spoken right back to you.
+                Ask about today&apos;s news, store hours, sports scores, or current prices and hear
+                the answer read back without opening a browser.
               </p>
             </div>
           </div>
@@ -199,7 +199,7 @@ export default function ProPage() {
         <section className="border-t border-white/10 bg-black px-6 py-16">
           <div className="mx-auto max-w-4xl rounded-3xl border border-white/10 bg-[#121214] p-8">
             <h2 className="text-2xl font-bold text-white">
-              Everything included with {PRO_PLAN.name}
+              What&apos;s included in {PRO_PLAN.name}
             </h2>
             <ul className="mt-6 grid grid-cols-1 gap-3.5 text-sm text-zinc-300 sm:grid-cols-2">
               {PRO_PLAN.features.map((item) => (
@@ -210,14 +210,14 @@ export default function ProPage() {
               ))}
               <li className="flex items-start gap-2.5">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5C6C]" aria-hidden="true" />
-                <span>Manage or cancel anytime via Google Play</span>
+                <span>Manage or cancel anytime in Google Play</span>
               </li>
             </ul>
             {christmasActive && (
               <p className="mt-6 text-xs leading-relaxed text-zinc-400">
                 {CHRISTMAS_2026_OFFER_COPY}{" "}
                 <Link href="/christmas-2026" className="text-[#FF5C6C] hover:underline">
-                  View Christmas 2026 eligibility →
+                  See Christmas 2026 details →
                 </Link>
               </p>
             )}
@@ -228,7 +228,7 @@ export default function ProPage() {
         <section className="border-t border-white/10 bg-black px-6 py-20">
           <div className="mx-auto max-w-4xl">
             <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Strawberry Pro FAQ
+              Common questions
             </h2>
             <div className="mt-8 space-y-4">
               {proFaqs.map((item) => (

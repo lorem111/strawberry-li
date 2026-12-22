@@ -7,9 +7,9 @@ import { SITE_URL } from "@/lib/links";
 import { createSeo } from "@/lib/seo";
 
 export const metadata = createSeo({
-  title: "Strawberry Alternatives & Comparisons (Android Voice AI)",
+  title: "How Strawberry Compares to Other Android Voice Assistants",
   description:
-    "Side-by-side comparisons of Strawberry 2.0 vs Google Assistant, Gemini Live, ChatGPT Voice, and Perplexity Assistant on Android — hands-free Car Mode, privacy, Pro pricing, and default assistant support.",
+    "A straightforward look at Strawberry vs Google Assistant, Gemini Live, ChatGPT Voice, and Perplexity on Android — what each one does well and where Strawberry fits.",
   path: "/alternatives",
 });
 
@@ -51,15 +51,16 @@ export default function AlternativesIndexPage() {
       <Navbar />
       <main className="mx-auto max-w-5xl px-6 py-20">
         <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
-          Honest Android Voice AI Comparisons
+          Comparisons
         </p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">
           How Strawberry compares to other Android voice assistants
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-          Every assistant makes different tradeoffs between cloud ecosystem lock-in, hands-free
-          driving, local chat storage, and OS-level device actions. Here is where Strawberry wins —
-          and when you should stick with the alternative.
+          Every voice assistant on Android is built around different priorities. Google, OpenAI, and
+          Perplexity each do things Strawberry doesn&apos;t try to do — and vice versa. Here&apos;s
+          a plain look at the tradeoffs so you can pick whatever fits how you actually use your
+          phone.
         </p>
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -76,7 +77,7 @@ export default function AlternativesIndexPage() {
                 {item.h1}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400">{item.verdict}</p>
-              <p className="mt-5 text-sm font-semibold text-white">Read full comparison →</p>
+              <p className="mt-5 text-sm font-semibold text-white">Read comparison →</p>
             </Link>
           ))}
         </div>

@@ -113,7 +113,7 @@ function useStudioAudioPlayer(speed: number): PlaybackState {
         setLoadingId(null);
         setProgress(0);
         setNotice(
-          "Audio preview is unavailable in this browser — hear all 46 studio HD voices inside Strawberry for Android."
+          "Audio preview isn't available in this browser — you can hear all 46 voices inside Strawberry on Android."
         );
         return;
       }
@@ -135,7 +135,7 @@ function useStudioAudioPlayer(speed: number): PlaybackState {
         setPlayingId(voice.id);
         setIsFallback(true);
         setNotice(
-          "Playing instant browser voice preview — studio HD clip is syncing."
+          "Playing browser voice fallback while the audio clip loads."
         );
         fallbackTimerRef.current = window.setInterval(() => {
           if (sessionRef.current !== sessionId) return;
@@ -167,7 +167,7 @@ function useStudioAudioPlayer(speed: number): PlaybackState {
         setProgress(0);
         setIsFallback(false);
         setNotice(
-          "Preview could not start on this device — try Strawberry on Android to hear all 46 studio HD voices."
+          "Couldn't play the preview on this device — try Strawberry on Android to hear all 46 voices."
         );
       };
 
@@ -373,17 +373,13 @@ export default function VoiceShowcase() {
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
-              Studio HD Voices &amp; Live Speed Control
-            </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              {TOTAL_STUDIO_VOICES} natural voices, tuned to your pace.
+            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              {TOTAL_STUDIO_VOICES} voices, at whatever pace you like.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Preview 6 of Strawberry&apos;s flagship studio HD voices right
-              here, dial playback speed live from 0.75x to 1.5x, and unlock all{" "}
-              {TOTAL_STUDIO_VOICES} voices on Android with seamless offline
-              device-voice failover.
+              Listen to six of them right here and test playback speed from
+              0.75× to 1.5×. All {TOTAL_STUDIO_VOICES} are in the Android app,
+              with automatic offline voice fallback if your signal drops.
             </p>
           </div>
 
@@ -464,18 +460,18 @@ export default function VoiceShowcase() {
         <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#FF5C6C]/30 bg-[#121214] p-6 sm:flex-row sm:items-center">
           <div>
             <p className="text-sm font-semibold text-white">
-              Not sure which voice fits your commute or daily workflow?
+              Not sure which voice you&apos;ll like?
             </p>
             <p className="mt-1 text-xs text-zinc-400">
-              Filter by accent or vibe, compare speed live, and get matched in
-              three quick taps.
+              Filter by accent, test speeds live, or answer three quick
+              questions to get a pick.
             </p>
           </div>
           <Link
             href="/voices"
             className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#FF5C6C] px-5 py-2.5 text-sm font-semibold text-black transition-transform hover:scale-[1.02]"
           >
-            Explore all voices &amp; take the 15-second voice matcher
+            Browse voices &amp; try the matcher
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -485,19 +481,19 @@ export default function VoiceShowcase() {
 }
 
 const USE_CASE_OPTIONS: { id: MatcherUseCase; label: string; hint: string }[] = [
-  { id: "driving", label: "Driving & Commutes", hint: "Car Mode & navigation" },
-  { id: "tasks", label: "Quick Tasks", hint: "Timers, alarms & answers" },
-  { id: "deep_dives", label: "Deep Dives", hint: "Learning & brainstorming" },
+  { id: "driving", label: "Driving & commutes", hint: "Car Mode & directions" },
+  { id: "tasks", label: "Quick tasks", hint: "Timers, alarms & quick answers" },
+  { id: "deep_dives", label: "Longer chats", hint: "Learning & talking ideas through" },
 ];
 
 const VIBE_OPTIONS: { id: MatcherVibe; label: string; hint: string }[] = [
-  { id: "warm", label: "Warm", hint: "Natural & human" },
-  { id: "crisp", label: "Crisp", hint: "Sharp & focused" },
-  { id: "relaxed", label: "Relaxed", hint: "Easygoing & calm" },
+  { id: "warm", label: "Warm", hint: "Friendly & natural" },
+  { id: "crisp", label: "Crisp", hint: "Clear & to the point" },
+  { id: "relaxed", label: "Relaxed", hint: "Calm & easygoing" },
 ];
 
 const ACCENT_OPTIONS: { id: MatcherAccent; label: string }[] = [
-  { id: "any", label: "Any Accent" },
+  { id: "any", label: "Any accent" },
   { id: "american", label: "American" },
   { id: "british", label: "British" },
   { id: "australian", label: "Australian" },
@@ -583,17 +579,17 @@ export function VoiceExplorer() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[#FF5C6C]/30 bg-[#FF5C6C]/10 px-3 py-1 text-xs font-semibold text-[#FF5C6C]">
               <Sparkles className="h-3.5 w-3.5" />
-              15-Second Voice Matcher
+              Voice Matcher
             </div>
             <h2
               id="matcher-heading"
               className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl"
             >
-              Find your #1 Strawberry AI voice
+              Pick a voice in three taps
             </h2>
             <p className="mt-1 text-sm text-zinc-400">
-              Tap three quick preferences — we&apos;ll pair you with the voice
-              that fits how you actually talk.
+              Tell us how you&apos;ll mostly use it and we&apos;ll suggest a
+              good starting point.
             </p>
           </div>
           <SpeedControl speed={speed} onChange={setSpeed} />
@@ -603,8 +599,8 @@ export function VoiceExplorer() {
           {/* 3 Questions */}
           <div className="space-y-6 lg:col-span-7">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                1. How do you use voice AI most?
+              <p className="text-xs font-medium text-zinc-400">
+                1. What do you use a voice assistant for most?
               </p>
               <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 {USE_CASE_OPTIONS.map((opt) => {
@@ -634,8 +630,8 @@ export function VoiceExplorer() {
             </div>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                2. Preferred vibe?
+              <p className="text-xs font-medium text-zinc-400">
+                2. What tone do you prefer?
               </p>
               <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 {VIBE_OPTIONS.map((opt) => {
@@ -665,8 +661,8 @@ export function VoiceExplorer() {
             </div>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                3. Accent preference?
+              <p className="text-xs font-medium text-zinc-400">
+                3. Any accent preference?
               </p>
               <div className="mt-2.5 flex flex-wrap gap-2">
                 {ACCENT_OPTIONS.map((opt) => {
@@ -697,8 +693,8 @@ export function VoiceExplorer() {
               <div className="flex items-center justify-between gap-3">
                 <span className="rounded-full bg-[#FF5C6C]/15 px-3 py-1 text-xs font-semibold text-[#FF5C6C]">
                   {!matcherTouched && sharedPickVoice
-                    ? "Shared Voice Pick"
-                    : "Your #1 Match"}
+                    ? "Shared pick"
+                    : "Suggested match"}
                 </span>
                 <span className="text-xs text-zinc-400">
                   {featuredVoice.accent} • {featuredVoice.tag}
@@ -769,7 +765,7 @@ export function VoiceExplorer() {
                 ) : (
                   <>
                     <Copy className="h-4 w-4 text-zinc-300" />
-                    Copy share link
+                    Copy link
                   </>
                 )}
               </button>
@@ -782,14 +778,11 @@ export function VoiceExplorer() {
       <section aria-labelledby="catalog-heading">
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
-              Interactive Audio Comparison
-            </p>
             <h2
               id="catalog-heading"
-              className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl"
+              className="text-2xl font-bold tracking-tight text-white sm:text-3xl"
             >
-              Compare flagship studio HD voices
+              Compare sample voices
             </h2>
           </div>
 
@@ -929,18 +922,14 @@ export function VoiceExplorer() {
       <section className="rounded-3xl border border-[#FF5C6C]/35 bg-[#121214] p-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
-              Unlock All {TOTAL_STUDIO_VOICES} Studio HD Voices on Android
-            </p>
-            <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
-              Start free — get 1 month free Strawberry Pro for 2026 signups.
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">
+              All {TOTAL_STUDIO_VOICES} voices are in the Android app.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-              Try Strawberry right away in Free Guest Mode with zero login. Sign
-              in inside the Android app to access all {TOTAL_STUDIO_VOICES}{" "}
-              studio HD voices across American, British, Australian, and global
-              accents, live 0.75x–1.5x speed control, offline device-voice
-              failover, and 1 month free Strawberry Pro for 2026 signups.
+              Try Strawberry without an account first, or sign in with Google to
+              use all {TOTAL_STUDIO_VOICES} voices for free. New 2026 signups
+              also get 30 days of Strawberry Pro free — no card required, no
+              automatic charge.
             </p>
           </div>
 
@@ -957,7 +946,7 @@ export function VoiceExplorer() {
               href="/pro"
               className="inline-flex items-center justify-center rounded-full border border-white/15 bg-black px-6 py-3 text-xs font-semibold text-zinc-200 transition-colors hover:border-[#FF5C6C]/50 hover:text-white"
             >
-              See Strawberry Pro perks →
+              See Pro details →
             </Link>
           </div>
         </div>

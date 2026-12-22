@@ -98,7 +98,7 @@ export default async function OemBrandGuidePage({ params }: PageProps) {
         totalTime: "PT1M",
         tool: [
           { "@type": "HowToTool", name: `${guide.brandName} Android phone` },
-          { "@type": "HowToTool", name: "Strawberry AI Voice Assistant app" },
+          { "@type": "HowToTool", name: "Strawberry app on Android" },
         ],
         step: guide.steps.map((s, idx) => ({
           "@type": "HowToStep",
@@ -182,20 +182,20 @@ export default async function OemBrandGuidePage({ params }: PageProps) {
             rel="noopener noreferrer"
             className="rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black transition-transform hover:scale-105"
           >
-            Install Strawberry for {guide.shortName}
+            Get Strawberry for {guide.shortName}
           </a>
           <Link
             href="/voices"
             className="rounded-full border border-white/15 bg-[#161618] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:border-[#FF5C6C]/50"
           >
-            Preview Studio Voices →
+            Listen to voice samples →
           </Link>
         </div>
 
         {/* Exact Quick Menu Path */}
         <section className="mt-10 rounded-2xl border border-[#FF5C6C]/35 bg-[#121214] p-5">
           <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
-            Fastest {guide.shortName} Settings Path
+            Quick {guide.shortName} Settings Path
           </p>
           <p className="mt-2 font-mono text-xs leading-relaxed text-zinc-200 sm:text-sm">
             {guide.quickMenuPath}
@@ -205,10 +205,10 @@ export default async function OemBrandGuidePage({ params }: PageProps) {
         {/* Step-by-Step HowTo */}
         <section className="mt-12 rounded-3xl border border-white/10 bg-[#121214] p-7 sm:p-8">
           <h2 className="text-2xl font-bold text-white">
-            Step-by-step setup on {guide.brandName}
+            How to set it up on {guide.brandName}
           </h2>
           <p className="mt-2 text-sm text-zinc-400">
-            Takes under 30 seconds — and you can switch back anytime.
+            Takes less than a minute, and you can switch back anytime.
           </p>
           <ol className="mt-6 space-y-6">
             {guide.steps.map((step, index) => (
@@ -240,10 +240,10 @@ export default async function OemBrandGuidePage({ params }: PageProps) {
         {/* Brand-Specific Troubleshooting Gotchas */}
         <section className="mt-14">
           <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
-            {guide.osLabel} Optimization Checklist
+            {guide.osLabel} Quirks
           </p>
           <h2 className="mt-2 text-2xl font-bold text-white">
-            {guide.shortName}-specific tips &amp; troubleshooting
+            Common {guide.shortName} gotchas &amp; fixes
           </h2>
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
             {guide.gotchas.map((g) => (
@@ -287,7 +287,7 @@ export default async function OemBrandGuidePage({ params }: PageProps) {
         {/* Other 5 Android Brands Directory */}
         <section className="mt-14 border-t border-white/10 pt-10">
           <h2 className="text-xl font-bold text-white">
-            Setup guides for other Android brands
+            Using a different Android phone?
           </h2>
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {otherBrands.map((other) => (
@@ -310,18 +310,18 @@ export default async function OemBrandGuidePage({ params }: PageProps) {
 
         {/* Related Strawberry Features */}
         <div className="mt-10 flex flex-wrap gap-4 border-t border-white/10 pt-8 text-sm text-zinc-400">
-          <span>Explore Strawberry:</span>
+          <span>More guides:</span>
           <Link href="/voices" className="text-[#FF5C6C] hover:underline">
-            Find Your AI Voice (46 HD Voices) →
+            Listen to voice samples →
           </Link>
           <Link
             href="/car-mode-voice-ai"
             className="text-[#FF5C6C] hover:underline"
           >
-            Bluetooth Car Mode AI →
+            Bluetooth Car Mode →
           </Link>
           <Link href="/pro" className="text-[#FF5C6C] hover:underline">
-            Strawberry Pro (1 Month Free in 2026) →
+            Strawberry Pro →
           </Link>
         </div>
       </main>

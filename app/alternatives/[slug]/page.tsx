@@ -80,7 +80,7 @@ export default async function AlternativeComparisonPage({ params }: PageProps) {
         </nav>
 
         <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
-          2026 Android Voice AI Comparison
+          Comparison
         </p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">
           {spec.h1}
@@ -89,7 +89,7 @@ export default async function AlternativeComparisonPage({ params }: PageProps) {
         {/* Quick Verdict Box */}
         <section className="mt-8 rounded-3xl border border-[#FF5C6C]/30 bg-[#121214] p-7">
           <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
-            Short Verdict
+            The short version
           </p>
           <p className="mt-2 text-base leading-relaxed text-zinc-200">{spec.verdict}</p>
         </section>
@@ -105,26 +105,26 @@ export default async function AlternativeComparisonPage({ params }: PageProps) {
             rel="noopener noreferrer"
             className="rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black transition-transform hover:scale-105"
           >
-            Try Strawberry Free on Google Play
+            Get Strawberry on Google Play
           </a>
           <Link
             href="/pro"
             className="rounded-full border border-white/15 bg-[#161618] px-6 py-3.5 text-sm font-medium text-white"
           >
-            Explore Strawberry Pro
+            See Strawberry Pro
           </Link>
         </div>
 
         {/* Feature Comparison Table */}
         <section className="mt-14">
-          <h2 className="mb-5 text-2xl font-bold text-white">Feature-by-Feature Breakdown</h2>
+          <h2 className="mb-5 text-2xl font-bold text-white">Side-by-side</h2>
           <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#121214]">
             <table className="w-full border-collapse text-left text-sm">
               <thead className="bg-white/5 text-xs uppercase tracking-wider text-zinc-400">
                 <tr>
-                  <th className="border-b border-white/10 px-5 py-4">Capability</th>
+                  <th className="border-b border-white/10 px-5 py-4">Area</th>
                   <th className="border-b border-white/10 px-5 py-4 text-[#FF5C6C]">
-                    Strawberry 2.0
+                    Strawberry
                   </th>
                   <th className="border-b border-white/10 px-5 py-4">{spec.competitor}</th>
                 </tr>
@@ -145,7 +145,7 @@ export default async function AlternativeComparisonPage({ params }: PageProps) {
         {/* Honest Decision Split */}
         <section className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="rounded-2xl border border-[#FF5C6C]/30 bg-[#121214] p-6">
-            <h2 className="text-lg font-semibold text-white">Choose Strawberry when…</h2>
+            <h2 className="text-lg font-semibold text-white">Strawberry makes more sense if…</h2>
             <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-300">
               {spec.chooseStrawberry.map((point) => (
                 <li key={point}>• {point}</li>
@@ -153,7 +153,9 @@ export default async function AlternativeComparisonPage({ params }: PageProps) {
             </ul>
           </div>
           <div className="rounded-2xl border border-white/10 bg-[#121214] p-6">
-            <h2 className="text-lg font-semibold text-white">Choose {spec.competitor} when…</h2>
+            <h2 className="text-lg font-semibold text-white">
+              {spec.competitor} makes more sense if…
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-400">
               {spec.chooseCompetitor.map((point) => (
                 <li key={point}>• {point}</li>
@@ -164,7 +166,7 @@ export default async function AlternativeComparisonPage({ params }: PageProps) {
 
         {/* FAQ */}
         <section className="mt-14 space-y-4">
-          <h2 className="text-2xl font-bold text-white">Frequently Asked Questions</h2>
+          <h2 className="text-2xl font-bold text-white">Common questions</h2>
           {spec.faqs.map((f) => (
             <div key={f.q} className="rounded-2xl border border-white/10 bg-[#121214] p-6">
               <h3 className="text-base font-semibold text-white">{f.q}</h3>
@@ -175,7 +177,7 @@ export default async function AlternativeComparisonPage({ params }: PageProps) {
 
         {/* Cross-links */}
         <div className="mt-12 flex flex-wrap gap-4 border-t border-white/10 pt-8 text-sm text-zinc-400">
-          <span>More comparisons:</span>
+          <span>Other comparisons:</span>
           {others.map((o) => (
             <Link
               key={o.slug}

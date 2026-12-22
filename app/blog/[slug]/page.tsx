@@ -129,13 +129,15 @@ export default async function BlogPostPage({ params }: PageProps) {
         <MarkdownContent content={post.content} />
 
         <section className="mt-14 rounded-3xl border border-white/10 bg-[#121214] p-7">
-          <h2 className="text-xl font-bold text-white">Try Strawberry 2.0 on Android</h2>
+          <h2 className="text-xl font-bold text-white">Give Strawberry a try</h2>
           <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-            Start free without an account in Guest Mode, explore 46 natural HD voices, or upgrade to{" "}
+            You can install Strawberry on Android and start talking without creating an account. If
+            you use it every day and want higher streaming voice limits, stronger models, and live
+            web search,{" "}
             <Link href="/pro" className="text-[#FF5C6C] hover:underline">
-              Strawberry Pro (€4.99/mo)
-            </Link>{" "}
-            for 15× HD streaming voice, flagship Pro AI, and live web search.
+              Strawberry Pro is €4.99/mo
+            </Link>
+            .
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <a
@@ -162,10 +164,10 @@ export default async function BlogPostPage({ params }: PageProps) {
               Replace Google Assistant →
             </Link>
             <Link href="/car-mode-voice-ai" className="text-[#FF5C6C] hover:underline">
-              Car Mode Voice AI →
+              Car Mode on Android →
             </Link>
             <Link href="/alternatives" className="text-[#FF5C6C] hover:underline">
-              Compare vs Gemini &amp; ChatGPT →
+              Compare with Gemini &amp; ChatGPT →
             </Link>
           </div>
         </section>

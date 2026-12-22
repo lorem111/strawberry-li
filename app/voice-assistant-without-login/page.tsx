@@ -7,24 +7,24 @@ import { PRIVACY_DISCLOSURE, PRO_PLAN } from "@/lib/plans";
 import { createSeo } from "@/lib/seo";
 
 export const metadata = createSeo({
-  title: "Free AI Voice Assistant for Android — No Login Required",
+  title: "AI Voice Assistant for Android — No Account Required",
   description:
-    "Try an AI voice assistant on Android immediately without signing up. Strawberry Free Guest Mode lets you speak, chat, and run device actions with local on-device chat history.",
+    "Try Strawberry on Android right after installing—no email or signup wall. Talk by voice, run phone actions, and keep your chat history locally on your device.",
   path: "/voice-assistant-without-login",
 });
 
 const FAQS = [
   {
-    q: "Can I really use Strawberry without creating an account?",
-    a: "Yes. Open Strawberry after installing and you are immediately in Free Guest Mode. You can ask questions by voice or text, attach photos, and run device actions with zero email or login required, using your device's built-in voice.",
+    q: "Can I really use Strawberry without making an account?",
+    a: "Yes. Install the app, allow mic access, and you're straight into Guest Mode. You can talk, type, attach photos, and run everyday phone actions using your device's built-in voice—no email or sign-in needed.",
   },
   {
-    q: "What do I unlock if I sign in or upgrade to Pro?",
-    a: `Signing in with Google is optional and unlocks 46 natural HD streaming voices on the Free tier. Upgrading to ${PRO_PLAN.name} (${PRO_PLAN.priceLabel}) unlocks ${PRO_PLAN.hdVoiceMultiplier}× the Free HD streaming voice allowance, flagship Pro AI, and live web search.`,
+    q: "What changes if I sign in or upgrade to Pro?",
+    a: `Signing in with Google is optional and unlocks 46 cloud voices with a free monthly playback allowance. Upgrading to ${PRO_PLAN.name} (${PRO_PLAN.priceLabel}) gives you ${PRO_PLAN.hdVoiceMultiplier}× that monthly voice allowance, a stronger AI model for harder questions, and live web search.`,
   },
   {
-    q: "How are my chats and voice requests handled?",
-    a: `${PRIVACY_DISCLOSURE} You can delete your local conversations and memories inside the app at any time.`,
+    q: "Where do my chats and voice requests go?",
+    a: `${PRIVACY_DISCLOSURE} You can clear your local conversations and memories inside the app whenever you want.`,
   },
 ];
 
@@ -48,15 +48,15 @@ export default function VoiceAssistantWithoutLoginPage() {
       <Navbar />
       <main className="mx-auto max-w-4xl px-6 py-20">
         <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
-          Instant Guest Mode
+          Guest Mode
         </p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">
-          Free AI voice assistant for Android — no sign-in required
+          Try an AI voice assistant on Android without signing up
         </h1>
         <p className="mt-5 text-base leading-relaxed text-zinc-400 sm:text-lg">
-          You shouldn&apos;t have to hand over an email address or enter a credit card just to test
-          a voice assistant. Strawberry launches directly into Free Guest Mode so you can start
-          talking right after installing. {PRIVACY_DISCLOSURE}
+          You shouldn&apos;t have to hand over an email address or punch in a card just to see if a
+          voice assistant is any good. Open Strawberry after installing and you land straight in
+          Guest Mode—no login wall, no onboarding quiz. Just tap the mic and start talking.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
@@ -70,7 +70,7 @@ export default function VoiceAssistantWithoutLoginPage() {
             rel="noopener noreferrer"
             className="rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black transition-transform hover:scale-105"
           >
-            Try Free on Google Play
+            Download on Google Play
           </a>
           <Link
             href="/pro"
@@ -82,20 +82,20 @@ export default function VoiceAssistantWithoutLoginPage() {
 
         <section className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
           <div className="rounded-2xl border border-white/10 bg-[#121214] p-6">
-            <h2 className="text-lg font-semibold text-white">Free Guest Mode</h2>
+            <h2 className="text-lg font-semibold text-white">Guest Mode (no sign-in)</h2>
             <ul className="mt-3 space-y-2 text-sm text-zinc-400">
-              <li>• Instant voice &amp; text AI conversations</li>
-              <li>• On-device timers, alarms, maps &amp; media actions</li>
-              <li>• Local chat &amp; memory storage on your phone</li>
-              <li>• Device voice playback with speed control</li>
+              <li>• Voice and text chats right out of the box</li>
+              <li>• On-device timers, alarms, Maps &amp; media controls</li>
+              <li>• Chat history and memories stay locally on your phone</li>
+              <li>• Uses your phone&apos;s built-in voice with speed control</li>
             </ul>
           </div>
           <div className="rounded-2xl border border-white/10 bg-[#121214] p-6">
             <h2 className="text-lg font-semibold text-white">Optional Google Sign-In</h2>
             <ul className="mt-3 space-y-2 text-sm text-zinc-400">
-              <li>• 46 natural HD streaming voices with previews</li>
-              <li>• Free monthly HD streaming voice allowance</li>
-              <li>• Seamless fallback to device voice when offline</li>
+              <li>• Unlocks 46 cloud voices you can preview and pick from</li>
+              <li>• Includes a free monthly allowance for cloud voices</li>
+              <li>• Falls back to your phone&apos;s voice when offline</li>
               <li>• Sign out back to Guest Mode anytime</li>
             </ul>
           </div>
@@ -104,16 +104,16 @@ export default function VoiceAssistantWithoutLoginPage() {
               {PRO_PLAN.name} ({PRO_PLAN.priceLabel})
             </h2>
             <ul className="mt-3 space-y-2 text-sm text-zinc-300">
-              <li>• {PRO_PLAN.hdVoiceMultiplier}× Free HD streaming voice allowance</li>
-              <li>• Flagship Pro AI for deeper answers</li>
-              <li>• Live web search for real-time information</li>
-              <li>• Christmas 2026: 1 month free for new signups</li>
+              <li>• {PRO_PLAN.hdVoiceMultiplier}× the Free monthly cloud voice allowance</li>
+              <li>• Stronger AI model for deeper answers</li>
+              <li>• Live web search for up-to-date info</li>
+              <li>• 1 month free for new signups (2026 promo)</li>
             </ul>
           </div>
         </section>
 
         <section className="mt-14 space-y-4">
-          <h2 className="text-2xl font-bold text-white">Frequently Asked Questions</h2>
+          <h2 className="text-2xl font-bold text-white">Questions &amp; Answers</h2>
           {FAQS.map((f) => (
             <div key={f.q} className="rounded-2xl border border-white/10 bg-[#121214] p-6">
               <h3 className="text-base font-semibold text-white">{f.q}</h3>
@@ -128,7 +128,7 @@ export default function VoiceAssistantWithoutLoginPage() {
             Replace Google Assistant →
           </Link>
           <Link href="/car-mode-voice-ai" className="text-[#FF5C6C] hover:underline">
-            Car Mode Voice AI →
+            Car Mode for driving →
           </Link>
           <Link href="/privacy" className="text-[#FF5C6C] hover:underline">
             Privacy Policy →

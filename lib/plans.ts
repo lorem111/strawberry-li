@@ -8,11 +8,11 @@ export const PRO_PLAN = {
   interval: "month",
   hdVoiceMultiplier: 15,
   features: [
-    "15× the Free plan's HD streaming voice allowance",
-    "Flagship Pro AI for faster, deeper answers",
-    "Live web search for real-time answers",
-    "All 46 natural HD voices with adjustable speed",
-    "Priority streaming and seamless offline voice fallback",
+    "15× the Free HD voice allowance",
+    "Stronger Pro AI model for longer or trickier questions",
+    "Live web search for current news, scores, and local info",
+    "All 46 voices with adjustable playback speed",
+    "Automatic fallback to your phone's offline voice when signal drops",
   ],
 } as const;
 
@@ -50,25 +50,25 @@ export const PLAN_COMPARISON_ROWS: readonly PlanComparisonRow[] = [
     pro: "Google Sign-In",
   },
   {
-    feature: "Voice & text conversations",
+    feature: "Voice & text chats",
     guest: "Included",
     freeAccount: "Included",
     pro: "Included",
   },
   {
-    feature: "On-device actions & Car Mode",
+    feature: "Timers, alarms & Car Mode",
     guest: "Included",
     freeAccount: "Included",
     pro: "Included",
   },
   {
-    feature: "Voice output",
+    feature: "Voice playback",
     guest: "Device voice",
-    freeAccount: "46 HD voices (Free allowance)",
-    pro: "15× Free HD streaming allowance",
+    freeAccount: "46 HD voices (free allowance)",
+    pro: "15× free HD voice allowance",
   },
   {
-    feature: "Flagship Pro AI",
+    feature: "Pro AI model",
     guest: "—",
     freeAccount: "—",
     pro: "Included",
@@ -80,12 +80,12 @@ export const PLAN_COMPARISON_ROWS: readonly PlanComparisonRow[] = [
     pro: "Included",
   },
   {
-    feature: "Local chat & memory storage",
-    guest: "On your device",
-    freeAccount: "On your device",
-    pro: "On your device",
+    feature: "Chat & memory storage",
+    guest: "On your phone",
+    freeAccount: "On your phone",
+    pro: "On your phone",
   },
 ] as const;
 
 export const PRIVACY_DISCLOSURE =
-  "Chat history and memories are stored locally on your Android device; voice and AI requests are processed over encrypted connections without using your chats for ad targeting.";
+  "Your chat history and memories stay on your Android device. Voice and AI requests are sent over encrypted connections and are never used for ad targeting.";

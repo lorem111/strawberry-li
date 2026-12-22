@@ -11,9 +11,9 @@ import { CHRISTMAS_2026_NO_CARD_SHORT, isChristmasOfferActive } from "@/lib/prom
 
 export const revalidate = 3600;
 
-const PAGE_TITLE = "Find Your AI Voice — Preview Studio HD Voices for Android";
+const PAGE_TITLE = "Voice Previews — Hear Strawberry's Android Voices";
 const PAGE_DESCRIPTION =
-  "Listen to Strawberry's natural studio HD voices, adjust playback speed live from 0.75x to 1.5x, and take our 15-second voice matcher to pick your ideal Android AI voice assistant.";
+  "Listen to Strawberry's voices in your browser, test playback speed from 0.75x to 1.5x, and pick one that fits how you listen.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -45,18 +45,18 @@ export const metadata: Metadata = {
 function buildFaqs(christmasActive: boolean) {
   return [
     {
-      q: "How many studio HD voices are included in Strawberry for Android?",
-      a: `Strawberry includes ${TOTAL_STUDIO_VOICES} studio HD streaming voices across American, British, Australian, and global accents — plus automatic offline device-voice failover whenever mobile signal drops.`,
+      q: "How many voices come with Strawberry?",
+      a: `Strawberry has ${TOTAL_STUDIO_VOICES} HD voices across American, British, Australian, and other accents. If your signal drops, it automatically falls back to your phone's built-in offline voice.`,
     },
     {
-      q: "Can I adjust voice playback speed while listening?",
-      a: "Yes. You can tune speaking pace from 0.75x up to 1.5x inside Strawberry Settings so briefings stay fast and long-drive answers stay relaxed.",
+      q: "Can I change how fast it speaks?",
+      a: "Yes. You can set playback speed anywhere from 0.75× to 1.5× in Settings — faster for quick answers, slower when you're driving.",
     },
     {
-      q: "Do I need to pay to try Strawberry's studio voices?",
+      q: "Do I have to pay to use these voices?",
       a: christmasActive
-        ? `No. You can download Strawberry free on Google Play and start immediately in Free Guest Mode with zero login. Signing in unlocks all 46 studio HD voices — plus eligible new Google signups before Jan 1, 2027 (00:00 UTC) get 30 days of Strawberry Pro free (${CHRISTMAS_2026_NO_CARD_SHORT}).`
-        : "No. You can download Strawberry free on Google Play and start immediately in Free Guest Mode with zero login. Signing in with Google unlocks all 46 studio HD voices with a free allowance, or upgrade to Strawberry Pro (€4.99/month) for 15× HD streaming voice.",
+        ? `No. Download Strawberry free on Google Play and start talking without signing in. Sign in with Google to use all 46 HD voices on the free plan. New Google signups before Jan 1, 2027 (00:00 UTC) also get 30 days of Strawberry Pro free (${CHRISTMAS_2026_NO_CARD_SHORT}).`
+        : "No. Download Strawberry free on Google Play and start talking without an account. Sign in with Google for a free allowance across all 46 HD voices, or upgrade to Strawberry Pro (€4.99/month) for 15× more HD voice time.",
     },
   ];
 }
@@ -64,7 +64,7 @@ function buildFaqs(christmasActive: boolean) {
 function VoiceExplorerFallback() {
   return (
     <div className="rounded-3xl border border-white/10 bg-[#121214] p-8 text-sm text-zinc-400">
-      Loading interactive voice studio…
+      Loading voice previews…
     </div>
   );
 }
@@ -126,17 +126,12 @@ export default function VoicesPage() {
         </nav>
 
         <header className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
-            No-Install Voice Discovery Studio
-          </p>
-          <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Find your AI voice before you install.
+          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            Hear the voices before you install.
           </h1>
           <p className="mt-5 text-base leading-relaxed text-zinc-400 sm:text-lg">
-            Audition flagship Strawberry voices right in your browser, dial
-            playback speed live from 0.75x to 1.5x, and take our 15-second
-            matcher to pick the co-pilot that sounds right for your drive or
-            daily routine.
+            Play a few samples right in your browser, test speeds from 0.75× to
+            1.5×, or answer three quick questions to find one you like.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -146,13 +141,13 @@ export default function VoicesPage() {
               rel="noopener noreferrer"
               className="rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black transition-transform hover:scale-105"
             >
-              Get All {TOTAL_STUDIO_VOICES} Voices on Google Play
+              Get all {TOTAL_STUDIO_VOICES} voices on Google Play
             </a>
             <Link
               href="/replace-google-assistant"
               className="rounded-full border border-white/15 bg-[#161618] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:border-white/30"
             >
-              Replace Google Assistant Guide
+              Replace Google Assistant guide
             </Link>
           </div>
         </header>
@@ -166,7 +161,7 @@ export default function VoicesPage() {
         {/* FAQ */}
         <section className="mt-16 max-w-4xl space-y-4">
           <h2 className="text-2xl font-bold text-white">
-            Voice Quality &amp; Speed FAQ
+            Voice &amp; speed FAQ
           </h2>
           {faqs.map((f) => (
             <div
@@ -182,22 +177,22 @@ export default function VoicesPage() {
         </section>
 
         <div className="mt-12 flex flex-wrap gap-4 border-t border-white/10 pt-8 text-sm text-zinc-400">
-          <span>Explore more:</span>
+          <span>More:</span>
           <Link
             href="/replace-google-assistant"
             className="text-[#FF5C6C] hover:underline"
           >
-            Replace Google Assistant by Phone Brand →
+            Replace Google Assistant →
           </Link>
           <Link
             href="/car-mode-voice-ai"
             className="text-[#FF5C6C] hover:underline"
           >
-            Bluetooth Car Mode AI →
+            Car Mode →
           </Link>
           <Link href="/pro" className="text-[#FF5C6C] hover:underline">
             {christmasActive
-              ? "Strawberry Pro (30 Days Free Before Jan 1, 2027) →"
+              ? "Strawberry Pro (30 days free before Jan 1, 2027) →"
               : "Strawberry Pro (€4.99/mo) →"}
           </Link>
         </div>

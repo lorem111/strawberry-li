@@ -7,9 +7,9 @@ import CTA from "@/components/CTA";
 import { SITE_URL, playStoreUrl } from "@/lib/links";
 import { OEM_GUIDES } from "@/lib/oem-guides";
 
-const PAGE_TITLE = "Replace Google Assistant on Android with Strawberry AI";
+const PAGE_TITLE = "How to Replace Google Assistant on Android";
 const PAGE_DESCRIPTION =
-  "How to replace Google Assistant on Samsung Galaxy, Xiaomi, Google Pixel, OnePlus, Nothing Phone, and Motorola with Strawberry — fast hands-free AI voice replies, natural HD voices, and on-device actions.";
+  "Step-by-step guides to set Strawberry as your default digital assistant on Samsung Galaxy, Pixel, Xiaomi, OnePlus, Nothing Phone, and Motorola—including power button shortcuts and battery fixes.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -40,16 +40,16 @@ export const metadata: Metadata = {
 
 const FAQS = [
   {
-    q: "Does replacing Google Assistant work on Samsung Galaxy, Pixel, and Xiaomi?",
-    a: "Yes. Strawberry registers as a standard Android Digital Assistant (VoiceInteractionService & ACTION_ASSIST), so you can select it in Android Settings → Apps → Default apps → Digital assistant app on Samsung One UI, Pixel, Xiaomi HyperOS/MIUI, OnePlus OxygenOS, Nothing OS, and Motorola.",
+    q: "Does this work on Samsung Galaxy, Pixel, Xiaomi, and other Android brands?",
+    a: "Yes. Strawberry uses Android's standard Digital Assistant API (VoiceInteractionService and ACTION_ASSIST), so you can select it under Settings → Apps → Default apps → Digital assistant app on Samsung One UI, Pixel, Xiaomi HyperOS/MIUI, OnePlus OxygenOS, Nothing OS, and Motorola.",
   },
   {
-    q: "Can Strawberry still set timers, alarms, and start Google Maps navigation?",
-    a: "Yes. Strawberry runs on-device Android voice actions for timers, alarms, turn-by-turn navigation, media controls (play/pause/next/previous), and opening installed apps.",
+    q: "Will I lose timers, alarms, or Google Maps directions?",
+    a: "No. Strawberry still handles everyday phone actions like timers, alarms, Google Maps turn-by-turn navigation, media controls (play, pause, next, previous), and opening installed apps.",
   },
   {
-    q: "Can I launch Strawberry without changing my default assistant?",
-    a: "Yes. You can drop the 1-tap Strawberry Home Screen widget on your launcher or add the Strawberry Quick Settings tile to your Android notification shade.",
+    q: "Can I try Strawberry without replacing Google Assistant yet?",
+    a: "Sure. You can drop the 1-tap Strawberry widget onto your home screen or add its Quick Settings tile to your notification shade and leave your current default assistant alone.",
   },
 ];
 
@@ -75,16 +75,17 @@ export default function ReplaceGoogleAssistantPage() {
       <Navbar />
       <main className="mx-auto max-w-5xl px-6 py-20">
         <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
-          Android Default Assistant Guide
+          Android Setup Guide
         </p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">
-          Replace Google Assistant on Android in 30 seconds
+          Replace Google Assistant on Android
         </h1>
         <p className="mt-5 max-w-3xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-          Tired of slow, bloated stock voice assistants that stumble on simple
-          follow-up questions? Strawberry is built natively for Android so your
-          power button or home swipe opens a fast, focused AI voice assistant
-          that listens immediately and executes real device actions.
+          Android lets you swap out Google Assistant (or Gemini and Bixby) for
+          any app that registers as a digital assistant. Flip one system setting
+          and your power button hold or corner swipe opens Strawberry straight
+          into listening—while still handling timers, alarms, music controls,
+          and Maps.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
@@ -94,13 +95,13 @@ export default function ReplaceGoogleAssistantPage() {
             rel="noopener noreferrer"
             className="rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black transition-transform hover:scale-105"
           >
-            Install Strawberry on Google Play
+            Get Strawberry on Google Play
           </a>
           <Link
             href="/download"
             className="rounded-full border border-white/15 bg-[#161618] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:border-white/30"
           >
-            Desktop QR Code
+            Install via QR Code
           </Link>
         </div>
 
@@ -109,17 +110,17 @@ export default function ReplaceGoogleAssistantPage() {
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
-                Exact Menu Paths By Phone Brand
+                Pick Your Phone
               </p>
               <h2
                 id="oem-directory-heading"
                 className="mt-2 text-2xl font-bold text-white sm:text-3xl"
               >
-                Choose your Android phone for step-by-step setup
+                Brand-by-brand setup guides
               </h2>
             </div>
             <p className="text-xs text-zinc-500">
-              Includes battery, lockscreen &amp; Car Mode tips
+              Exact menu paths, power-button tweaks &amp; battery fixes
             </p>
           </div>
 
@@ -147,7 +148,7 @@ export default function ReplaceGoogleAssistantPage() {
                   </p>
                 </div>
                 <p className="mt-5 text-xs font-semibold text-[#FF5C6C]">
-                  Open {oem.shortName} setup guide →
+                  {oem.shortName} setup guide →
                 </p>
               </Link>
             ))}
@@ -156,30 +157,30 @@ export default function ReplaceGoogleAssistantPage() {
 
         <section className="mt-14 rounded-3xl border border-white/10 bg-[#121214] p-8">
           <h2 className="text-2xl font-bold text-white">
-            Universal 4-step Android setup
+            The quick version (works on most Android phones)
           </h2>
           <ol className="mt-6 space-y-4 text-sm leading-relaxed text-zinc-300">
             <li>
               <strong className="text-white">1. Install Strawberry:</strong>{" "}
-              Download Strawberry from Google Play and grant microphone
+              Download it from Google Play, open it once, and allow microphone
               permission.
             </li>
             <li>
               <strong className="text-white">
-                2. Open Settings inside Strawberry:
+                2. Open Strawberry&apos;s settings:
               </strong>{" "}
-              Tap the gear icon in the top-right pill bar and select{" "}
+              Tap the gear icon in the top-right corner and choose{" "}
               <em>Set as Default Assistant</em>.
             </li>
             <li>
-              <strong className="text-white">3. Choose Strawberry:</strong> Tap{" "}
-              <em>Default digital assistant app</em> and pick{" "}
+              <strong className="text-white">3. Pick Strawberry:</strong> Tap{" "}
+              <em>Default digital assistant app</em> and select{" "}
               <strong>Strawberry</strong>.
             </li>
             <li>
-              <strong className="text-white">4. Trigger from anywhere:</strong>{" "}
-              Long-press your power button or swipe up from the bottom corner —
-              Strawberry opens straight into live listening.
+              <strong className="text-white">4. Test your shortcut:</strong>{" "}
+              Hold your power button or swipe in from a bottom corner—Strawberry
+              pops open listening right away.
             </li>
           </ol>
         </section>
@@ -187,21 +188,21 @@ export default function ReplaceGoogleAssistantPage() {
         <section className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
           <div className="rounded-2xl border border-white/10 bg-[#121214] p-6">
             <h3 className="text-lg font-semibold text-white">
-              Real conversation + real actions
+              Follow-ups plus phone controls
             </h3>
             <p className="mt-2 text-sm text-zinc-400">
-              Ask follow-up questions naturally, brainstorm ideas, or say
-              &ldquo;Set a 10 minute timer for pasta&rdquo; and &ldquo;Navigate
-              to the nearest coffee shop.&rdquo;
+              Have a normal back-and-forth conversation without repeating
+              yourself, or just say &ldquo;Set a 10 minute timer for pasta&rdquo;
+              or &ldquo;Navigate to the nearest coffee shop.&rdquo;
             </p>
           </div>
           <div className="rounded-2xl border border-white/10 bg-[#121214] p-6">
             <h3 className="text-lg font-semibold text-white">
-              Pure OLED speed, zero clutter
+              Opens straight to the mic
             </h3>
             <p className="mt-2 text-sm text-zinc-400">
-              True #000000 black background, instant voice waveform, and zero
-              bloated news feeds slowing down your launch.
+              No news feed, weather widgets, or popups to wait through. It opens
+              to a quiet black screen and starts listening immediately.
             </p>
           </div>
         </section>
@@ -224,19 +225,19 @@ export default function ReplaceGoogleAssistantPage() {
         <div className="mt-12 flex flex-wrap gap-4 border-t border-white/10 pt-8 text-sm text-zinc-400">
           <span>Related guides:</span>
           <Link href="/voices" className="text-[#FF5C6C] hover:underline">
-            Preview Studio HD Voices →
+            Listen to voice samples →
           </Link>
           <Link
             href="/car-mode-voice-ai"
             className="text-[#FF5C6C] hover:underline"
           >
-            Bluetooth Car Mode AI →
+            Bluetooth Car Mode →
           </Link>
           <Link
             href="/voice-assistant-without-login"
             className="text-[#FF5C6C] hover:underline"
           >
-            Free Guest Mode (No Login) →
+            Try without signing in →
           </Link>
           <Link href="/pro" className="text-[#FF5C6C] hover:underline">
             Strawberry Pro →

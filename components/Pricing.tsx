@@ -16,16 +16,13 @@ export default function Pricing({ compact = false }: PricingProps) {
       <div className="mx-auto max-w-6xl">
         {!compact && (
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
-              Simple Pricing
-            </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-5xl">
-              Try Strawberry free. Make it your everyday assistant.
+            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
+              Start free. Upgrade only if you use it every day.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-zinc-400">
-              Start instantly without an account. Sign in with Google for 46 HD voices, or upgrade
-              to Strawberry Pro for {PRO_PLAN.hdVoiceMultiplier}× more HD streaming voice, flagship
-              Pro AI, and live web search.
+              You don&apos;t need an account to try Strawberry. Sign in with Google for HD voices,
+              or upgrade to Pro for {PRO_PLAN.hdVoiceMultiplier}× more voice time, our stronger AI
+              model, and live web search.
             </p>
           </div>
         )}
@@ -40,7 +37,7 @@ export default function Pricing({ compact = false }: PricingProps) {
                 <Gift className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
+                <p className="text-xs font-semibold text-[#FF5C6C]">
                   {CHRISTMAS_2026.title}
                 </p>
                 <p className="mt-1 text-base font-semibold text-white">
@@ -51,8 +48,8 @@ export default function Pricing({ compact = false }: PricingProps) {
                   for early users
                 </p>
                 <p className="mt-1 text-sm text-zinc-400">
-                  {CHRISTMAS_2026_NO_CARD_SHORT} Try {PRO_PLAN.name} ({PRO_PLAN.priceLabel}) at no
-                  cost inside the Android app.
+                  {CHRISTMAS_2026_NO_CARD_SHORT} Try {PRO_PLAN.name} ({PRO_PLAN.priceLabel}) right
+                  inside the Android app.
                 </p>
               </div>
             </div>
@@ -60,7 +57,7 @@ export default function Pricing({ compact = false }: PricingProps) {
               href="/christmas-2026"
               className="shrink-0 rounded-full border border-[#FF5C6C]/40 bg-[#FF5C6C]/10 px-5 py-2.5 text-sm font-semibold text-[#FF5C6C] transition-colors hover:bg-[#FF5C6C] hover:text-black"
             >
-              See offer details →
+              Offer details →
             </Link>
           </div>
         )}
@@ -70,28 +67,26 @@ export default function Pricing({ compact = false }: PricingProps) {
           {/* Guest */}
           <div className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#121214] p-7">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
-                Guest Mode
-              </p>
+              <p className="text-sm font-medium text-zinc-400">Guest Mode</p>
               <div className="mt-3 flex items-baseline gap-2">
                 <span className="text-4xl font-bold tracking-tight text-white">Free</span>
-                <span className="text-sm text-zinc-400">no account required</span>
+                <span className="text-sm text-zinc-400">no account</span>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                Install and start speaking immediately with zero sign-in wall.
+                Open the app and start talking right away. No sign-in required.
               </p>
               <ul className="mt-6 space-y-3 text-sm text-zinc-300">
                 <li className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5C6C]" aria-hidden="true" />
-                  <span>Voice &amp; text AI conversations</span>
+                  <span>Voice and text conversations</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5C6C]" aria-hidden="true" />
-                  <span>On-device timers, alarms, Maps &amp; media</span>
+                  <span>Timers, alarms, Maps, and media controls</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5C6C]" aria-hidden="true" />
-                  <span>Bluetooth Car Mode &amp; Default Assistant</span>
+                  <span>Bluetooth Car Mode and power-button launch</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5C6C]" aria-hidden="true" />
@@ -118,32 +113,30 @@ export default function Pricing({ compact = false }: PricingProps) {
           {/* Free Account */}
           <div className="flex flex-col justify-between rounded-3xl border border-white/15 bg-[#121214] p-7">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
-                Free Account
-              </p>
+              <p className="text-sm font-medium text-zinc-400">Free Account</p>
               <div className="mt-3 flex items-baseline gap-2">
                 <span className="text-4xl font-bold tracking-tight text-white">Free</span>
                 <span className="text-sm text-zinc-400">with Google Sign-In</span>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                Everything in Guest Mode plus Strawberry&apos;s natural HD voice library.
+                Sign in to switch from your phone&apos;s built-in voice to HD voices.
               </p>
               <ul className="mt-6 space-y-3 text-sm text-zinc-300">
                 <li className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5C6C]" aria-hidden="true" />
-                  <span>Everything in Free Guest Mode</span>
+                  <span>Everything in Guest Mode</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5C6C]" aria-hidden="true" />
-                  <span>46 natural HD streaming voices (Free allowance)</span>
+                  <span>46 HD voices (free allowance)</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5C6C]" aria-hidden="true" />
-                  <span>Adjustable 0.75×–1.50× playback speed</span>
+                  <span>Playback speed from 0.75× to 1.50×</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5C6C]" aria-hidden="true" />
-                  <span>Automatic offline device voice fallback</span>
+                  <span>Automatic fallback to device voice offline</span>
                 </li>
               </ul>
             </div>
@@ -167,12 +160,12 @@ export default function Pricing({ compact = false }: PricingProps) {
           <div className="relative flex flex-col justify-between rounded-3xl border border-[#FF5C6C]/60 bg-[#121214] p-7">
             <div>
               <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
+                <p className="text-sm font-semibold text-[#FF5C6C]">
                   {PRO_PLAN.name}
                 </p>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#FF5C6C]/15 px-3 py-1 text-[11px] font-semibold text-[#FF5C6C]">
                   <Sparkles className="h-3 w-3" aria-hidden="true" />
-                  For daily users
+                  For daily use
                 </span>
               </div>
               <div className="mt-3 flex items-baseline gap-1.5">
@@ -182,7 +175,7 @@ export default function Pricing({ compact = false }: PricingProps) {
                 <span className="text-sm text-zinc-400">/month</span>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-                Built for daily commuters and power users who rely on Strawberry all day.
+                For people who talk to Strawberry every day on commutes, walks, and quick lookups.
               </p>
               <ul className="mt-6 space-y-3 text-sm text-zinc-200">
                 {PRO_PLAN.features.map((feature) => (
@@ -210,7 +203,7 @@ export default function Pricing({ compact = false }: PricingProps) {
                 href="/pro"
                 className="inline-flex w-full items-center justify-center rounded-full border border-white/15 bg-black px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-white/35"
               >
-                Explore Pro Details
+                See Pro details
               </Link>
             </div>
           </div>

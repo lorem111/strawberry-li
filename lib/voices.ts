@@ -53,13 +53,13 @@ export const FLAGSHIP_VOICES: StudioVoice[] = [
     id: "skylar",
     name: "Skylar",
     accent: "American",
-    vibe: "Warm & conversational — default voice",
-    tag: "Everyday Co-Pilot",
+    vibe: "Warm, conversational (default)",
+    tag: "Everyday",
     audioUrl: "/audio/voices/skylar.mp3",
     sample:
       "Timer set for five minutes. Want a quick pasta sauce idea while you wait?",
     filters: ["American", "Everyday"],
-    bestFor: "All-day timers, quick questions, and natural back-and-forth chat",
+    bestFor: "Timers, quick questions, and casual back-and-forth",
     fallbackPitch: 1.04,
     profile: {
       useCases: ["tasks", "driving"],
@@ -70,13 +70,13 @@ export const FLAGSHIP_VOICES: StudioVoice[] = [
     id: "daniel",
     name: "Daniel",
     accent: "American",
-    vibe: "Calm & grounded — built for long drives",
-    tag: "Commute & Focus",
+    vibe: "Calm and steady, easy on the ears",
+    tag: "Driving",
     audioUrl: "/audio/voices/daniel.mp3",
     sample:
       "Traffic on your usual route looks clear. You should arrive in about fourteen minutes.",
     filters: ["American", "Driving"],
-    bestFor: "Hands-free Bluetooth Car Mode, navigation updates, and focused listening",
+    bestFor: "Long drives, directions, and hands-free listening",
     fallbackPitch: 0.92,
     profile: {
       useCases: ["driving", "deep_dives"],
@@ -87,13 +87,13 @@ export const FLAGSHIP_VOICES: StudioVoice[] = [
     id: "gemma",
     name: "Gemma",
     accent: "British",
-    vibe: "Crisp British clarity — sharp answers",
-    tag: "Briefings & News",
+    vibe: "Clear British voice, crisp pacing",
+    tag: "Quick Answers",
     audioUrl: "/audio/voices/gemma.mp3",
     sample:
       "Quantum computers use qubits that explore many possibilities at once instead of one by one.",
     filters: ["British", "Everyday"],
-    bestFor: "Fast summaries, clear explanations, and crisp 1.25x–1.5x listening",
+    bestFor: "Fast summaries and listening at 1.25×–1.5×",
     fallbackPitch: 1.06,
     profile: {
       useCases: ["tasks", "deep_dives"],
@@ -104,13 +104,13 @@ export const FLAGSHIP_VOICES: StudioVoice[] = [
     id: "paige",
     name: "Paige",
     accent: "American",
-    vibe: "Bright & expressive — quick brainstorming",
-    tag: "Creative Partner",
+    vibe: "Bright and upbeat",
+    tag: "Brainstorming",
     audioUrl: "/audio/voices/paige.mp3",
     sample:
       "Good morning! Ready whenever you are — ask a question, snap a photo, or set an alarm.",
     filters: ["American", "Everyday"],
-    bestFor: "Morning routines, fast brainstorming, and energetic photo Q&A",
+    bestFor: "Morning check-ins, talking through ideas, and photo questions",
     fallbackPitch: 1.1,
     profile: {
       useCases: ["tasks", "deep_dives"],
@@ -121,13 +121,13 @@ export const FLAGSHIP_VOICES: StudioVoice[] = [
     id: "archie",
     name: "Archie",
     accent: "British",
-    vibe: "Witty British co-pilot — engaging tone",
-    tag: "Deep Dives",
+    vibe: "Dry British humor, conversational",
+    tag: "Longer Chats",
     audioUrl: "/audio/voices/archie.mp3",
     sample:
       "If you want to learn Spanish on your commute, we can practice five minutes a day hands-free.",
     filters: ["British", "Driving"],
-    bestFor: "Language practice, curious deep dives, and engaging road-trip chats",
+    bestFor: "Language practice, rabbit holes, and road-trip chats",
     fallbackPitch: 0.96,
     profile: {
       useCases: ["deep_dives", "driving"],
@@ -138,13 +138,13 @@ export const FLAGSHIP_VOICES: StudioVoice[] = [
     id: "arlo",
     name: "Arlo",
     accent: "Australian",
-    vibe: "Easygoing Australian — relaxed & friendly",
-    tag: "Casual Chat",
+    vibe: "Laid-back Australian, friendly tone",
+    tag: "Casual",
     audioUrl: "/audio/voices/arlo.mp3",
     sample:
       "No worries — I've remembered that you prefer short, bullet-point answers when you're driving.",
     filters: ["Australian", "Driving", "Everyday"],
-    bestFor: "Laid-back conversations, evening wind-downs, and friendly daily help",
+    bestFor: "Unwinding in the evening and casual everyday questions",
     fallbackPitch: 0.98,
     profile: {
       useCases: ["driving", "tasks", "deep_dives"],
@@ -227,9 +227,9 @@ export function matchStudioVoice(answers: MatcherAnswers): VoiceMatchResult {
   }
 
   const useCaseLabel: Record<MatcherUseCase, string> = {
-    driving: "hands-free driving and commutes",
-    tasks: "quick everyday tasks and timers",
-    deep_dives: "deep dives and brainstorming",
+    driving: "driving and commutes",
+    tasks: "quick tasks and timers",
+    deep_dives: "longer chats and brainstorming",
   };
 
   const vibeLabel: Record<MatcherVibe, string> = {
@@ -238,7 +238,7 @@ export function matchStudioVoice(answers: MatcherAnswers): VoiceMatchResult {
     relaxed: "relaxed, easygoing",
   };
 
-  const reason = `${bestVoice.name} pairs a ${vibeLabel[answers.vibe]} ${bestVoice.accent} delivery with effortless clarity for ${useCaseLabel[answers.useCase]}.`;
+  const reason = `${bestVoice.name} has a ${vibeLabel[answers.vibe]} ${bestVoice.accent} voice that works well for ${useCaseLabel[answers.useCase]}.`;
 
   return { voice: bestVoice, reason };
 }

@@ -7,7 +7,7 @@ import { createSeo } from "@/lib/seo";
 export const metadata = createSeo({
   title: "Quick Start Guide",
   description:
-    "Set up Strawberry 2.0 on Android in under a minute — Free Guest Mode, Home Screen widget, Quick Settings tile, Car Mode, Default Assistant setup, and Strawberry Pro.",
+    "Set up Strawberry on Android in about a minute — talking without an account, picking a voice, widgets, power-button launch, and Pro.",
   path: "/get-started",
 });
 
@@ -16,37 +16,35 @@ export default function GetStartedPage() {
     <div className="min-h-screen bg-black text-[#FAFAFA]">
       <Navbar />
       <main className="mx-auto max-w-4xl px-6 py-20">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
-          Quick Start
-        </p>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">
-          Get started with Strawberry 2.0
+        <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          Quick start guide
         </h1>
         <p className="mt-4 text-base text-zinc-400">
-          No complex setup — install from Google Play and start speaking immediately.
+          Install it, allow the mic, and you&apos;re basically done. Here&apos;s how to set up the
+          rest in a couple minutes.
         </p>
 
         <div className="mt-10 space-y-5">
           {[
             {
               step: "1. Install from Google Play",
-              body: "Download Strawberry on any Android 8.0+ phone and grant microphone access when prompted.",
+              body: "Download Strawberry on any Android 8.0+ phone and allow microphone access when asked.",
             },
             {
-              step: "2. Start talking in Free Guest Mode",
-              body: "Ask a question, try a starter prompt, attach a photo, or say 'Set a 5 minute timer for pasta' — no account required.",
+              step: "2. Just start talking",
+              body: "Ask a question, attach a photo, or say 'Set a 5-minute timer for pasta.' Guest Mode works right away with no account.",
             },
             {
-              step: "3. Sign in for 46 HD streaming voices (optional)",
-              body: "Tap Settings → Sign in with Google to preview and pick from 46 natural HD voices and dial playback speed from 0.75× to 1.50×.",
+              step: "3. Pick a voice you like (optional)",
+              body: "Open Settings and sign in with Google to choose from 46 HD voices and set your playback speed between 0.75× and 1.50×.",
             },
             {
-              step: "4. Add 1-tap launch triggers",
-              body: "Add the Ask Strawberry Home Screen widget, pull down your Quick Settings tile, or set Strawberry as your Default Digital Assistant for power-button launch.",
+              step: "4. Make it one tap away",
+              body: "Drop the Ask Strawberry widget on your home screen, add the Quick Settings tile, or set Strawberry as your Default Digital Assistant so your power button launches it.",
             },
             {
-              step: "5. Upgrade to Strawberry Pro anytime (€4.99/month)",
-              body: "Need 15× more HD streaming voice, flagship Pro AI, and live web search? Eligible new 2026 signups get 1 month free — and founding early users get 3 months free.",
+              step: "5. Upgrade to Pro if you need more (€4.99/month)",
+              body: "Pro adds 15× the free HD voice allowance, our stronger AI model, and live web search. Eligible new 2026 signups get 30 days free (3 months for early users) — no card required, no automatic charge.",
             },
           ].map((item) => (
             <div key={item.step} className="rounded-2xl border border-white/10 bg-[#121214] p-6">
@@ -73,13 +71,13 @@ export default function GetStartedPage() {
             href="/pro"
             className="rounded-full border border-white/15 bg-[#161618] px-6 py-3.5 text-sm font-medium text-white"
           >
-            Explore Strawberry Pro
+            See Strawberry Pro
           </Link>
           <Link
             href="/download"
             className="rounded-full border border-white/15 bg-[#161618] px-6 py-3.5 text-sm font-medium text-white"
           >
-            Desktop QR Code
+            Download QR code
           </Link>
         </div>
       </main>

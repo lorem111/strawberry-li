@@ -6,24 +6,24 @@ import { playStoreUrl } from "@/lib/links";
 import { createSeo } from "@/lib/seo";
 
 export const metadata = createSeo({
-  title: "Hands-Free AI Voice Assistant for Driving & Car Mode",
+  title: "Hands-Free Voice AI for Driving & Car Bluetooth",
   description:
-    "Talk to AI hands-free over your car's Bluetooth on Android. Strawberry Car Mode pairs Bluetooth HFP audio routing, continuous voice loops, pure black OLED UI, and navigation actions.",
+    "Talk to Strawberry over your car's Bluetooth without tapping your screen. Routes audio through Bluetooth hands-free, listens again automatically between turns, and keeps the screen dark at night.",
   path: "/car-mode-voice-ai",
 });
 
 const FAQS = [
   {
-    q: "How does Strawberry Car Mode work with car Bluetooth?",
-    a: "Car Mode routes speech input and spoken replies through your car's Bluetooth hands-free profile (HFP/SCO) and automatically resumes listening after each reply to reduce screen interaction. Set up and test Car Mode while parked.",
+    q: "How does Car Mode work with my car's Bluetooth?",
+    a: "Once your phone is paired to your car stereo, Car Mode routes both the mic and spoken replies over Bluetooth hands-free (HFP/SCO) and starts listening again after each answer so you don't have to keep tapping the screen. Pair your phone and run a quick test while parked.",
   },
   {
-    q: "What happens if my cell signal drops in a tunnel or rural area?",
-    a: "Offline voice fallback can speak available text using your device's built-in voice engine, and on-device actions like timers, alarms, and media controls run locally. New AI answers and live web searches still require mobile connectivity.",
+    q: "What happens if my signal drops in a tunnel or rural area?",
+    a: "If your connection cuts out, Strawberry can fall back to your phone's built-in voice engine, and on-device commands like timers, alarms, and play/pause still work offline. New AI answers and live web searches still need mobile data.",
   },
   {
     q: "Can I control music and start navigation by voice?",
-    a: "Yes. Say things like 'Navigate to downtown', 'Skip to next track', 'Pause music', or 'Set a timer for 15 minutes' without tapping through menus.",
+    a: "Yep. You can say things like 'Navigate to downtown', 'Skip to next track', 'Pause music', or 'Set a timer for 15 minutes' without poking through menus.",
   },
 ];
 
@@ -47,16 +47,18 @@ export default function CarModeVoiceAiPage() {
       <Navbar />
       <main className="mx-auto max-w-4xl px-6 py-20">
         <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
-          Bluetooth Commute AI
+          Car Mode
         </p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">
-          Hands-free AI voice assistant built for your car&apos;s Bluetooth
+          A voice assistant that actually works over car Bluetooth
         </h1>
         <p className="mt-5 text-base leading-relaxed text-zinc-400 sm:text-lg">
-          Most AI chat apps are designed for thumbs and eyes. Strawberry Car Mode is designed to
-          reduce screen interaction: Bluetooth HFP voice routing, continuous back-and-forth voice
-          turns, pure black OLED night readability, and natural streaming voices. Set up Car Mode
-          while parked and use it only when road conditions and local laws permit.
+          Most AI chat apps expect you to tap a mic button, wait, read a wall of text, and tap
+          again. That&apos;s pretty much useless once you&apos;re driving. Strawberry&apos;s Car
+          Mode routes voice through your car&apos;s Bluetooth hands-free mic and speakers, starts
+          listening again on its own after replying, and keeps the screen dark so it won&apos;t
+          glare on your dash at night. Get it paired and set up while you&apos;re parked, then keep
+          your eyes on the road.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
@@ -70,35 +72,37 @@ export default function CarModeVoiceAiPage() {
             rel="noopener noreferrer"
             className="rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black transition-transform hover:scale-105"
           >
-            Get Strawberry for Android
+            Get Strawberry on Google Play
           </a>
           <Link
             href="/pro"
             className="rounded-full border border-white/15 bg-[#161618] px-6 py-3.5 text-sm font-medium text-white"
           >
-            15× HD Voice with Pro
+            See Strawberry Pro
           </Link>
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
           <div className="rounded-2xl border border-white/10 bg-[#121214] p-6">
-            <h2 className="text-base font-semibold text-white">Bluetooth HFP Routing</h2>
+            <h2 className="text-base font-semibold text-white">Uses your car&apos;s mic &amp; speakers</h2>
             <p className="mt-2 text-sm text-zinc-400">
-              Clean hands-free mic capture and spoken playback over your car stereo or earbuds.
+              Routes speech input and spoken replies over Bluetooth hands-free (HFP/SCO), whether
+              you&apos;re using a car head unit, a Bluetooth AUX adapter, or earbuds.
             </p>
           </div>
           <div className="rounded-2xl border border-white/10 bg-[#121214] p-6">
-            <h2 className="text-base font-semibold text-white">Continuous Voice Loop</h2>
+            <h2 className="text-base font-semibold text-white">Keeps the conversation going</h2>
             <p className="mt-2 text-sm text-zinc-400">
-              Strawberry listens again automatically after finishing its reply — brainstorm, learn,
-              or prep for a meeting hands-free.
+              Once Strawberry finishes answering, it listens again automatically—handy for asking
+              follow-ups, talking through an idea, or prepping for a meeting without reaching for
+              your phone.
             </p>
           </div>
           <div className="rounded-2xl border border-white/10 bg-[#121214] p-6">
-            <h2 className="text-base font-semibold text-white">Low-Glare OLED Canvas</h2>
+            <h2 className="text-base font-semibold text-white">Easy on your eyes at night</h2>
             <p className="mt-2 text-sm text-zinc-400">
-              Pure #000000 OLED canvas with high-contrast coral waveform indicators designed to
-              reduce glare on nighttime dashboards.
+              A plain black screen with a simple waveform so you can tell when it&apos;s listening
+              at a glance, without lighting up the cabin on night drives.
             </p>
           </div>
         </div>
@@ -119,7 +123,7 @@ export default function CarModeVoiceAiPage() {
             Replace Google Assistant →
           </Link>
           <Link href="/voice-assistant-without-login" className="text-[#FF5C6C] hover:underline">
-            Try Without Login →
+            Try without signing in →
           </Link>
           <Link href="/pro" className="text-[#FF5C6C] hover:underline">
             Strawberry Pro →
