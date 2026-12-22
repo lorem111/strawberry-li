@@ -95,6 +95,9 @@ export default function Footer() {
               Product
             </h4>
             <nav className="flex flex-col gap-3 text-sm">
+              <Link href="/voices" className="text-zinc-400 hover:text-white">
+                Voices
+              </Link>
               <Link href="/pro" className="text-zinc-400 hover:text-white">
                 Strawberry Pro
               </Link>

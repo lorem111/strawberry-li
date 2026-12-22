@@ -1,74 +1,73 @@
-import { Car, Image as ImageIcon, Mic, ShieldCheck, Smartphone, Zap } from "lucide-react";
-import { PRIVACY_DISCLOSURE } from "@/lib/plans";
+import { Car, Code2, Lock, Mic, Smartphone, Wrench } from "lucide-react";
 
 const features = [
   {
-    title: "Instant Free Guest Mode",
+    title: "Voice First",
     description:
-      "Open Strawberry and start talking right away — no account, no credit card, no setup wall. Sign in with Google anytime to try 46 HD streaming voices.",
-    icon: Zap,
-  },
-  {
-    title: "Bluetooth Car Mode",
-    description:
-      "Designed to reduce screen interaction over car Bluetooth and earbuds. Pure black OLED interface helps cut night glare, with continuous hands-free loops and HFP support.",
-    icon: Car,
-  },
-  {
-    title: "Replace Your Default Assistant",
-    description:
-      "Launch Strawberry from your Android power button, home gesture, Home Screen widget, or Quick Settings tile from any app.",
-    icon: Smartphone,
-  },
-  {
-    title: "On-Device Voice Actions",
-    description:
-      "Set timers, create alarms, launch turn-by-turn navigation, control music playback, and open installed apps right from natural speech.",
+      "Fast streaming speech with 46 natural voices and instant playback — start talking with zero sign-in.",
     icon: Mic,
   },
   {
-    title: "Ask About Photos & Rich Replies",
+    title: "Device Actions",
     description:
-      "Attach photos for instant visual answers. Every reply formats cleanly with Markdown, copyable code blocks, read-aloud, share, and regenerate.",
-    icon: ImageIcon,
+      "Set timers and alarms, start navigation, control music, and open apps directly by voice.",
+    icon: Wrench,
   },
   {
-    title: "Local Storage & Encrypted Processing",
-    description: PRIVACY_DISCLOSURE,
-    icon: ShieldCheck,
+    title: "Android Native",
+    description:
+      "Replace Google Assistant on your power button, home gesture, widget, or quick settings tile.",
+    icon: Smartphone,
+  },
+  {
+    title: "Car Mode",
+    description:
+      "Hands-free Bluetooth audio routing and pure-black OLED contrast built for the road.",
+    icon: Car,
+  },
+  {
+    title: "Open Source",
+    description:
+      "Inspect the code, fork it, or build your own Android voice workflows on GitHub.",
+    icon: Code2,
+  },
+  {
+    title: "Privacy First",
+    description:
+      "Conversations and memories stay stored locally on your phone, with one-tap deletion anytime.",
+    icon: Lock,
   },
 ];
 
 export default function Features() {
   return (
-    <section id="features" className="border-t border-white/10 bg-black py-24 px-6">
-      <div className="mx-auto max-w-6xl">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
-            Built Natively for Android
-          </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-5xl">
-            Fast like a utility. Smart like a frontier assistant.
+    <section id="features" className="bg-black px-6 py-24 text-[#FAFAFA]">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-16 max-w-2xl md:mb-20">
+          <h2 className="mb-5 text-4xl font-bold tracking-tighter text-[#FAFAFA] md:text-5xl">
+            Intelligence, <span className="text-[#FF5C6C]">Unbound.</span>
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-zinc-400">
-            Designed around pure OLED minimalism and fast streaming voice turnaround — no clutter,
-            no bloated feeds, and fewer taps when your hands are busy.
+          <p className="text-lg leading-relaxed text-zinc-400">
+            Open-source transparency, fast streaming voice, and deep Android integration without the
+            bloat.
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {features.map((feature) => {
             const Icon = feature.icon;
             return (
               <div
                 key={feature.title}
-                className="rounded-2xl border border-white/10 bg-[#121214] p-7 transition-colors hover:border-[#FF5C6C]/40"
+                className="group relative rounded-2xl border border-white/10 bg-white/[0.03] p-8 transition-all duration-300 hover:border-[#FF5C6C]/35 hover:bg-white/[0.06]"
               >
-                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#1C1C20] text-[#FF5C6C]">
+                <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-lg bg-white/[0.06] text-[#FF5C6C] transition-transform duration-300 group-hover:scale-110">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="text-lg font-semibold text-white">{feature.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{feature.description}</p>
+                <h3 className="mb-3 text-xl font-semibold tracking-tight text-[#FAFAFA]">
+                  {feature.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-zinc-400">{feature.description}</p>
               </div>
             );
           })}

@@ -84,35 +84,25 @@ export default function HeroVoiceSample() {
       type="button"
       onClick={toggle}
       aria-pressed={active}
-      aria-label={
-        active
-          ? "Stop Skylar Studio HD voice sample"
-          : "Play Skylar Studio HD voice sample"
-      }
-      className={`inline-flex items-center gap-2.5 rounded-full border px-5 py-3.5 text-sm font-medium transition-colors ${
+      aria-label={active ? "Stop voice preview" : "Play voice preview"}
+      className={`inline-flex items-center gap-2.5 rounded-full border px-7 py-4 text-sm font-medium backdrop-blur-md transition-colors ${
         active || loading
           ? "border-[#FF5C6C] bg-[#FF5C6C]/15 text-white"
-          : "border-white/15 bg-[#161618] text-white hover:border-[#FF5C6C]/50"
+          : "border-white/15 bg-white/[0.04] text-zinc-100 hover:border-white/30 hover:bg-white/[0.08]"
       }`}
     >
       <span
-        className={`flex h-6 w-6 items-center justify-center rounded-full ${
+        className={`flex h-5 w-5 items-center justify-center rounded-full ${
           active || loading ? "bg-[#FF5C6C] text-black" : "bg-white/10 text-[#FF5C6C]"
         }`}
       >
         {active ? (
-          <Square className="h-3 w-3 fill-current" aria-hidden="true" />
+          <Square className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
         ) : (
-          <Play className="h-3 w-3 translate-x-0.5 fill-current" aria-hidden="true" />
+          <Play className="h-2.5 w-2.5 translate-x-0.5 fill-current" aria-hidden="true" />
         )}
       </span>
-      <span>
-        {active
-          ? "Playing Skylar…"
-          : loading
-            ? "Loading Skylar…"
-            : "Hear Skylar (Studio HD)"}
-      </span>
+      <span>{active ? "Playing…" : loading ? "Loading…" : "Hear a voice"}</span>
       {active && (
         <Volume2 className="h-4 w-4 animate-pulse text-[#FF5C6C]" aria-hidden="true" />
       )}
