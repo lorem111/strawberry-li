@@ -2,6 +2,11 @@
 
 Marketing site, product guides, voice previews, and Android setup documentation for **Strawberry: AI Voice Assistant**.
 
+- **Live Website:** [https://strawberry.li](https://strawberry.li)
+- **Google Play:** [Strawberry: AI Voice Assistant](https://play.google.com/store/apps/details?id=com.lorem.strawberry&referrer=utm_source%3Dgithub%26utm_medium%3Dsite_readme%26utm_campaign%3Drepository)
+- **HD Voice Previews:** [strawberry.li/voices](https://strawberry.li/voices)
+- **Replace Google Assistant Guides:** [strawberry.li/replace-google-assistant](https://strawberry.li/replace-google-assistant)
+
 ## Quick Start
 
 ```bash
