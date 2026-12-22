@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import Script from "next/script";
 import CursorGlow from "@/components/CursorGlow";
+import SiteAnalyticsEvents from "@/components/SiteAnalyticsEvents";
 import { SITE_URL, playStoreUrl } from "@/lib/links";
 import { PRO_PLAN } from "@/lib/plans";
 import "./globals.css";
@@ -154,6 +155,7 @@ export default function RootLayout({
       </head>
       <body className={`${manrope.variable} antialiased bg-black text-[#FAFAFA]`}>
         <CursorGlow />
+        <SiteAnalyticsEvents />
         {children}
       </body>
     </html>

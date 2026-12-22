@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { DISCORD_INVITE_URL } from "@/lib/links";
+import { trackNewsletterSubscribe } from "@/lib/analytics";
 import { PRIVACY_DISCLOSURE } from "@/lib/plans";
 
 export default function Footer() {
@@ -31,6 +32,7 @@ export default function Footer() {
 
       if (res.ok) {
         setStatus("success");
+        trackNewsletterSubscribe(window.location.pathname || "/");
         setFeedback(
           data.message || "You're subscribed to Strawberry release notes and Android updates."
         );

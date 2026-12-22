@@ -28,6 +28,7 @@ import {
   type VoiceFilter,
 } from "@/lib/voices";
 import { SITE_URL, playStoreUrl } from "@/lib/links";
+import { trackVoicePreviewPlay, trackVoiceShareCopy } from "@/lib/analytics";
 
 const WAVE_BAR_HEIGHTS = [32, 64, 48, 88, 60, 100, 52, 84, 44, 72, 38, 56];
 
@@ -37,7 +38,10 @@ interface PlaybackState {
   progress: number;
   isFallback: boolean;
   notice: string | null;
-  togglePlay: (voice: StudioVoice) => void;
+  togglePlay: (
+    voice: StudioVoice,
+    surface?: "homepage" | "voices_matcher" | "voices_catalog"
+  ) => void;
   stop: () => void;
 }
 
@@ -176,11 +180,21 @@ function useStudioAudioPlayer(speed: number): PlaybackState {
   );
 
   const togglePlay = useCallback(
-    (voice: StudioVoice) => {
+    (
+      voice: StudioVoice,
+      surface: "homepage" | "voices_matcher" | "voices_catalog" = "homepage"
+    ) => {
       if (playingId === voice.id || loadingId === voice.id) {
         stop();
         return;
       }
+
+      trackVoicePreviewPlay({
+        voiceId: voice.id,
+        voiceName: voice.name,
+        speed: speedRef.current,
+        surface,
+      });
 
       const sessionId = sessionRef.current + 1;
       sessionRef.current = sessionId;
@@ -537,6 +551,7 @@ export function VoiceExplorer() {
         document.body.removeChild(input);
       }
       setCopiedId(voiceId);
+      trackVoiceShareCopy(voiceId);
       window.setTimeout(() => {
         setCopiedId((current) => (current === voiceId ? null : current));
       }, 2200);
@@ -701,7 +716,7 @@ export function VoiceExplorer() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => player.togglePlay(featuredVoice)}
+                  onClick={() => player.togglePlay(featuredVoice, "voices_matcher")}
                   aria-label={
                     featuredActive
                       ? `Stop ${featuredVoice.name}`
