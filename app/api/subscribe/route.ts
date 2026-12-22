@@ -61,10 +61,12 @@ export async function POST(request: NextRequest) {
     });
 
     if (!response.ok) {
-      // Treat already-subscribed conflict cleanly if Resend returns 409
-      if (response.status === 409) {
+      const errorText = await response.text().catch(() => "");
+      // Treat already-subscribed conflict cleanly if Resend returns 409 or already-exists error
+      if (response.status === 409 || /already\s+(exists|subscribed)/i.test(errorText)) {
         return NextResponse.json({
           success: true,
+          alreadySubscribed: true,
           message: "You're already subscribed to Strawberry updates.",
         });
       }
@@ -79,6 +81,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
+      alreadySubscribed: false,
       message: "Subscribed to Strawberry release notes and Android updates.",
       id: data.id,
     });

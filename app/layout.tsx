@@ -3,7 +3,7 @@ import { Manrope } from "next/font/google";
 import Script from "next/script";
 import CursorGlow from "@/components/CursorGlow";
 import SiteAnalyticsEvents from "@/components/SiteAnalyticsEvents";
-import { SITE_URL, playStoreUrl } from "@/lib/links";
+import { PUBLISHED_ANDROID_VERSION, SITE_URL, playStoreUrl } from "@/lib/links";
 import { PRO_PLAN } from "@/lib/plans";
 import "./globals.css";
 
@@ -87,7 +87,7 @@ const appJsonLd = {
     medium: "jsonld",
     campaign: "website",
   }),
-  softwareVersion: "2.0.2",
+  softwareVersion: PUBLISHED_ANDROID_VERSION,
   description:
     "Hands-free AI voice assistant for Android with natural HD streaming voices, Bluetooth Car Mode, on-device voice actions, photo Q&A, instant Free Guest Mode, and Strawberry Pro.",
   offers: [

@@ -28,11 +28,14 @@ export default function Footer() {
       const data = (await res.json().catch(() => ({}))) as {
         message?: string;
         error?: string;
+        alreadySubscribed?: boolean;
       };
 
       if (res.ok) {
         setStatus("success");
-        trackNewsletterSubscribe(window.location.pathname || "/");
+        if (!data.alreadySubscribed) {
+          trackNewsletterSubscribe(window.location.pathname || "/");
+        }
         setFeedback(
           data.message || "You're subscribed to Strawberry release notes and Android updates."
         );

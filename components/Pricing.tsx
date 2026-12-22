@@ -2,12 +2,15 @@ import Link from "next/link";
 import { Check, Gift, Sparkles } from "lucide-react";
 import { playStoreUrl } from "@/lib/links";
 import { CHRISTMAS_2026, PLAN_COMPARISON_ROWS, PRO_PLAN } from "@/lib/plans";
+import { CHRISTMAS_2026_NO_CARD_SHORT, isChristmasOfferActive } from "@/lib/promo";
 
 interface PricingProps {
   compact?: boolean;
 }
 
 export default function Pricing({ compact = false }: PricingProps) {
+  const christmasActive = isChristmasOfferActive();
+
   return (
     <section id="pricing" className="border-t border-white/10 bg-black px-6 py-24">
       <div className="mx-auto max-w-6xl">
@@ -28,36 +31,39 @@ export default function Pricing({ compact = false }: PricingProps) {
         )}
 
         {/* Christmas 2026 Callout Banner */}
-        <div
-          className={`${compact ? "" : "mt-10"} flex flex-col items-start justify-between gap-5 rounded-3xl border border-[#FF5C6C]/35 bg-[#121214] p-6 sm:flex-row sm:items-center sm:p-7`}
-        >
-          <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FF5C6C]/15 text-[#FF5C6C]">
-              <Gift className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
-                {CHRISTMAS_2026.title}
-              </p>
-              <p className="mt-1 text-base font-semibold text-white">
-                {CHRISTMAS_2026.newSignupHeadline} for new 2026 signups &middot;{" "}
-                <span className="text-[#FF5C6C]">
-                  {CHRISTMAS_2026.earlyUserMonths} months free
-                </span>{" "}
-                for early users
-              </p>
-              <p className="mt-1 text-sm text-zinc-400">
-                Try {PRO_PLAN.name} ({PRO_PLAN.priceLabel}) at no cost inside the Android app.
-              </p>
-            </div>
-          </div>
-          <Link
-            href="/christmas-2026"
-            className="shrink-0 rounded-full border border-[#FF5C6C]/40 bg-[#FF5C6C]/10 px-5 py-2.5 text-sm font-semibold text-[#FF5C6C] transition-colors hover:bg-[#FF5C6C] hover:text-black"
+        {christmasActive && (
+          <div
+            className={`${compact ? "" : "mt-10"} flex flex-col items-start justify-between gap-5 rounded-3xl border border-[#FF5C6C]/35 bg-[#121214] p-6 sm:flex-row sm:items-center sm:p-7`}
           >
-            See offer details →
-          </Link>
-        </div>
+            <div className="flex items-start gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FF5C6C]/15 text-[#FF5C6C]">
+                <Gift className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
+                  {CHRISTMAS_2026.title}
+                </p>
+                <p className="mt-1 text-base font-semibold text-white">
+                  {CHRISTMAS_2026.newSignupHeadline} for new 2026 signups &middot;{" "}
+                  <span className="text-[#FF5C6C]">
+                    {CHRISTMAS_2026.earlyUserMonths} months free
+                  </span>{" "}
+                  for early users
+                </p>
+                <p className="mt-1 text-sm text-zinc-400">
+                  {CHRISTMAS_2026_NO_CARD_SHORT} Try {PRO_PLAN.name} ({PRO_PLAN.priceLabel}) at no
+                  cost inside the Android app.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/christmas-2026"
+              className="shrink-0 rounded-full border border-[#FF5C6C]/40 bg-[#FF5C6C]/10 px-5 py-2.5 text-sm font-semibold text-[#FF5C6C] transition-colors hover:bg-[#FF5C6C] hover:text-black"
+            >
+              See offer details →
+            </Link>
+          </div>
+        )}
 
         {/* 3-Tier Cards */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -166,7 +172,7 @@ export default function Pricing({ compact = false }: PricingProps) {
                 </p>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#FF5C6C]/15 px-3 py-1 text-[11px] font-semibold text-[#FF5C6C]">
                   <Sparkles className="h-3 w-3" aria-hidden="true" />
-                  Most Popular
+                  For daily users
                 </span>
               </div>
               <div className="mt-3 flex items-baseline gap-1.5">

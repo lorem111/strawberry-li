@@ -2,7 +2,12 @@ import { NextResponse } from "next/server";
 import { SITE_URL, playStoreUrl } from "@/lib/links";
 import { ALTERNATIVES } from "@/lib/alternatives";
 import { getAllPosts } from "@/lib/blog";
-import { CHRISTMAS_2026, PRIVACY_DISCLOSURE, PRO_PLAN } from "@/lib/plans";
+import { PRIVACY_DISCLOSURE, PRO_PLAN } from "@/lib/plans";
+import {
+  CHRISTMAS_2026_OFFER_COPY,
+  FOUNDING_USER_OFFER_COPY,
+  isChristmasOfferActive,
+} from "@/lib/promo";
 
 export const revalidate = 3600;
 
@@ -17,6 +22,7 @@ const BRAND_GUIDES = [
 
 export async function GET() {
   const posts = getAllPosts();
+  const christmasActive = isChristmasOfferActive();
   const lines: string[] = [
     "# Strawberry — Hands-Free AI Voice Assistant for Android (strawberry.li)",
     "",
@@ -26,7 +32,11 @@ export async function GET() {
     "## Quick Facts",
     "- Platform: Android 8.0+ (Kotlin / Jetpack Compose, pure #000000 OLED UI)",
     `- Plans: Free Guest Mode (no account, device voice) -> Free Account (Google Sign-In, 46 HD voices allowance) -> ${PRO_PLAN.name} (${PRO_PLAN.priceLabel}, ${PRO_PLAN.hdVoiceMultiplier}× HD streaming voice, flagship Pro AI, live web search)`,
-    `- Christmas 2026 Offer: ${CHRISTMAS_2026.summary}`,
+    ...(christmasActive
+      ? [
+          `- Christmas 2026 Offer: ${CHRISTMAS_2026_OFFER_COPY} ${FOUNDING_USER_OFFER_COPY}`,
+        ]
+      : []),
     `- Privacy: ${PRIVACY_DISCLOSURE}`,
     `- Google Play: ${playStoreUrl({ source: "strawberry_li", medium: "llms_txt", campaign: "website" })}`,
     "- Contact: hello@strawberry.li",
@@ -34,7 +44,11 @@ export async function GET() {
     "## Primary Pages & Pricing",
     `- [Home](${SITE_URL})`,
     `- [Strawberry Pro (${PRO_PLAN.priceLabel})](${SITE_URL}/pro): 15× HD streaming voice allowance, flagship Pro AI, and live web search.`,
-    `- [Christmas 2026 Offer](${SITE_URL}/christmas-2026): 1 month free Pro for new 2026 signups and 3 months free for founding early users.`,
+    ...(christmasActive
+      ? [
+          `- [Christmas 2026 Offer](${SITE_URL}/christmas-2026): 30 days of Strawberry Pro free for eligible new Google signups before Jan 1, 2027 (00:00 UTC) and 3 months free for founding early users — no payment method required, no automatic charge.`,
+        ]
+      : []),
     `- [HD Voice Directory](${SITE_URL}/voices): Explore Strawberry's 46 natural HD voices.`,
     `- [Download & Desktop QR Code](${SITE_URL}/download): Install Strawberry 2.0 on Android from Google Play.`,
     `- [Quick Start Guide](${SITE_URL}/get-started): 30-second setup for Guest Mode, Home Widget, Quick Settings tile, and Default Assistant.`,

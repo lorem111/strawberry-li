@@ -31,6 +31,7 @@ export function parsePlayStoreAttribution(rawUrl: string): {
   utmSource: string;
   utmMedium: string;
   utmCampaign: string;
+  utmContent?: string;
 } {
   try {
     const parsed = new URL(rawUrl);
@@ -39,11 +40,13 @@ export function parsePlayStoreAttribution(rawUrl: string): {
     const utmSource = refParams.get("utm_source") || "strawberry_li";
     const utmMedium = refParams.get("utm_medium") || "website";
     const utmCampaign = refParams.get("utm_campaign") || "direct";
+    const utmContent = refParams.get("utm_content") || undefined;
     const placement =
-      utmMedium !== "website" && utmMedium !== "web"
+      utmContent ||
+      (utmMedium !== "website" && utmMedium !== "web"
         ? utmMedium
-        : utmCampaign || "unknown";
-    return { placement, utmSource, utmMedium, utmCampaign };
+        : utmCampaign || "unknown");
+    return { placement, utmSource, utmMedium, utmCampaign, utmContent };
   } catch {
     return {
       placement: "unknown",
@@ -58,6 +61,8 @@ export function trackPlayStoreClick(params: {
   url: string;
   pagePath: string;
   ctaLabel?: string;
+  acquisitionSource?: string;
+  landingPath?: string;
 }): void {
   const attr = parsePlayStoreAttribution(params.url);
   trackEvent("play_store_click", {
@@ -67,6 +72,9 @@ export function trackPlayStoreClick(params: {
     utm_source: attr.utmSource,
     utm_medium: attr.utmMedium,
     utm_campaign: attr.utmCampaign,
+    utm_content: attr.utmContent,
+    acquisition_source: params.acquisitionSource || attr.utmSource,
+    landing_path: params.landingPath,
     cta_label: params.ctaLabel?.slice(0, 80),
   });
 }

@@ -7,6 +7,9 @@ import CTA from "@/components/CTA";
 import { VoiceExplorer } from "@/components/VoiceShowcase";
 import { SITE_URL, playStoreUrl } from "@/lib/links";
 import { TOTAL_STUDIO_VOICES } from "@/lib/voices";
+import { CHRISTMAS_2026_NO_CARD_SHORT, isChristmasOfferActive } from "@/lib/promo";
+
+export const revalidate = 3600;
 
 const PAGE_TITLE = "Find Your AI Voice — Preview Studio HD Voices for Android";
 const PAGE_DESCRIPTION =
@@ -39,52 +42,24 @@ export const metadata: Metadata = {
   },
 };
 
-const FAQS = [
-  {
-    q: "How many studio HD voices are included in Strawberry for Android?",
-    a: `Strawberry includes ${TOTAL_STUDIO_VOICES} studio HD streaming voices across American, British, Australian, and global accents — plus automatic offline device-voice failover whenever mobile signal drops.`,
-  },
-  {
-    q: "Can I adjust voice playback speed while listening?",
-    a: "Yes. You can tune speaking pace from 0.75x up to 1.5x inside Strawberry Settings so briefings stay fast and long-drive answers stay relaxed.",
-  },
-  {
-    q: "Do I need to pay to try Strawberry's studio voices?",
-    a: "No. You can download Strawberry free on Google Play and start immediately in Free Guest Mode with zero login. Signing in unlocks all 46 studio HD voices — plus 2026 signups include 1 month free Strawberry Pro.",
-  },
-];
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
+function buildFaqs(christmasActive: boolean) {
+  return [
     {
-      "@type": "WebPage",
-      name: PAGE_TITLE,
-      description: PAGE_DESCRIPTION,
-      url: `${SITE_URL}/voices`,
+      q: "How many studio HD voices are included in Strawberry for Android?",
+      a: `Strawberry includes ${TOTAL_STUDIO_VOICES} studio HD streaming voices across American, British, Australian, and global accents — plus automatic offline device-voice failover whenever mobile signal drops.`,
     },
     {
-      "@type": "FAQPage",
-      mainEntity: FAQS.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
+      q: "Can I adjust voice playback speed while listening?",
+      a: "Yes. You can tune speaking pace from 0.75x up to 1.5x inside Strawberry Settings so briefings stay fast and long-drive answers stay relaxed.",
     },
     {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Voices",
-          item: `${SITE_URL}/voices`,
-        },
-      ],
+      q: "Do I need to pay to try Strawberry's studio voices?",
+      a: christmasActive
+        ? `No. You can download Strawberry free on Google Play and start immediately in Free Guest Mode with zero login. Signing in unlocks all 46 studio HD voices — plus eligible new Google signups before Jan 1, 2027 (00:00 UTC) get 30 days of Strawberry Pro free (${CHRISTMAS_2026_NO_CARD_SHORT}).`
+        : "No. You can download Strawberry free on Google Play and start immediately in Free Guest Mode with zero login. Signing in with Google unlocks all 46 studio HD voices with a free allowance, or upgrade to Strawberry Pro (€4.99/month) for 15× HD streaming voice.",
     },
-  ],
-};
+  ];
+}
 
 function VoiceExplorerFallback() {
   return (
@@ -95,6 +70,40 @@ function VoiceExplorerFallback() {
 }
 
 export default function VoicesPage() {
+  const christmasActive = isChristmasOfferActive();
+  const faqs = buildFaqs(christmasActive);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        name: PAGE_TITLE,
+        description: PAGE_DESCRIPTION,
+        url: `${SITE_URL}/voices`,
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Voices",
+            item: `${SITE_URL}/voices`,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-black text-[#FAFAFA]">
       <script
@@ -159,7 +168,7 @@ export default function VoicesPage() {
           <h2 className="text-2xl font-bold text-white">
             Voice Quality &amp; Speed FAQ
           </h2>
-          {FAQS.map((f) => (
+          {faqs.map((f) => (
             <div
               key={f.q}
               className="rounded-2xl border border-white/10 bg-[#121214] p-6"
@@ -187,7 +196,9 @@ export default function VoicesPage() {
             Bluetooth Car Mode AI →
           </Link>
           <Link href="/pro" className="text-[#FF5C6C] hover:underline">
-            Strawberry Pro (1 Month Free in 2026) →
+            {christmasActive
+              ? "Strawberry Pro (30 Days Free Before Jan 1, 2027) →"
+              : "Strawberry Pro (€4.99/mo) →"}
           </Link>
         </div>
       </main>

@@ -8,6 +8,8 @@ import Footer from "@/components/Footer";
 import { PRIVACY_DISCLOSURE } from "@/lib/plans";
 import Link from "next/link";
 
+export const revalidate = 3600;
+
 const FAQS = [
   {
     q: "Do I need an account to try Strawberry?",
@@ -50,8 +52,8 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Features />
         <VoiceShowcase />
+        <Features />
         <Pricing />
 
         {/* Use-Case Guide Links (Internal SEO Hub) */}

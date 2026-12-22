@@ -1,5 +1,6 @@
 export const SITE_URL = "https://strawberry.li";
 export const PLAY_PACKAGE = "com.lorem.strawberry";
+export const PUBLISHED_ANDROID_VERSION = "2.0.7";
 export const DISCORD_INVITE_URL = "https://discord.gg/swer96yR8F";
 
 export interface PlayAttribution {

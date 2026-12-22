@@ -1,3 +1,5 @@
+import { CHRISTMAS_2026_OFFER_COPY, FOUNDING_USER_OFFER_COPY } from "./promo";
+
 export const PRO_PLAN = {
   name: "Strawberry Pro",
   price: "4.99",
@@ -19,11 +21,12 @@ export const CHRISTMAS_2026 = {
   foundingCampaign: "v2_founding_pro",
   title: "Christmas 2026 Offer",
   newSignupMonths: 1,
+  newSignupDays: 30,
   earlyUserMonths: 3,
-  newSignupHeadline: "1 month of Strawberry Pro free",
+  newSignupHeadline: "30 days of Strawberry Pro free",
   earlyUserHeadline: "3 months of Strawberry Pro free for early users",
-  summary:
-    "Eligible new 2026 signups get their first month of Strawberry Pro free — and founding early users receive 3 months free as a thank-you.",
+  summary: CHRISTMAS_2026_OFFER_COPY,
+  foundingSummary: FOUNDING_USER_OFFER_COPY,
 } as const;
 
 export interface PlanComparisonRow {

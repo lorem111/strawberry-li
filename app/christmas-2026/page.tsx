@@ -1,35 +1,43 @@
 import Link from "next/link";
-import { Check, Gift, Sparkles } from "lucide-react";
+import { CalendarOff, Check, Gift, Sparkles } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CTA from "@/components/CTA";
 import { playStoreUrl } from "@/lib/links";
 import { CHRISTMAS_2026, PRO_PLAN } from "@/lib/plans";
+import {
+  CHRISTMAS_2026_NO_CARD_SHORT,
+  CHRISTMAS_2026_OFFER_COPY,
+  FOUNDING_USER_OFFER_COPY,
+  isChristmasOfferActive,
+} from "@/lib/promo";
 import { createSeo } from "@/lib/seo";
+
+export const revalidate = 3600;
 
 export const metadata = createSeo({
   title: "Christmas 2026 Offer — Free Strawberry Pro on Android",
   description:
-    "Celebrate Christmas 2026 with Strawberry Pro free: eligible new 2026 signups get 1 month free, and founding early users receive 3 months of Strawberry Pro free.",
+    "30 days of Strawberry Pro free for eligible new Google signups before Jan 1, 2027 (00:00 UTC) and 3 months free for founding early users. No payment method required. No automatic charge.",
   path: "/christmas-2026",
 });
 
 const OFFER_FAQS = [
   {
-    q: "Who gets 1 month of Strawberry Pro free?",
-    a: "Eligible new users who install Strawberry and sign in with Google during the Christmas 2026 promotion receive their first month of Strawberry Pro (€4.99/month value) free.",
+    q: "Who gets 30 days of Strawberry Pro free?",
+    a: CHRISTMAS_2026_OFFER_COPY,
   },
   {
     q: "Who gets 3 months of Strawberry Pro free?",
-    a: "Founding early users who joined Strawberry prior to the 2.0 launch receive 3 months of Strawberry Pro free as a thank-you for testing and supporting Strawberry early. Just update to Strawberry 2.0 and sign in with the same Google account.",
+    a: `${FOUNDING_USER_OFFER_COPY} Just update to Strawberry 2.0 and sign in with the same Google account you used before v2.0.`,
   },
   {
     q: "What do I unlock with Strawberry Pro?",
     a: "You get 15× the Free plan's HD streaming voice allowance across 46 natural voices, flagship Pro AI, and live web search for real-time answers.",
   },
   {
-    q: "Do I have to keep paying after the free promotional period?",
-    a: "No. If you subscribe through Google Play, you can manage or cancel anytime before renewal. Even without Pro, Strawberry remains free to use with Guest Mode and Free Account access.",
+    q: "Will I be charged automatically when the free period ends?",
+    a: "No. No payment method is required to claim the promotional access and there is no automatic charge. After your offer ends, you can keep using Strawberry Free or choose to subscribe through Google Play for €4.99/month.",
   },
 ];
 
@@ -47,6 +55,90 @@ const faqJsonLd = {
 };
 
 export default function Christmas2026Page() {
+  const christmasActive = isChristmasOfferActive();
+
+  if (!christmasActive) {
+    return (
+      <div className="min-h-screen bg-black text-[#FAFAFA]">
+        <Navbar />
+        <main className="mx-auto max-w-4xl px-6 py-24">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#121214] px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-zinc-400">
+            <CalendarOff className="h-3.5 w-3.5 text-[#FF5C6C]" aria-hidden="true" />
+            Promotion Ended · Jan 1, 2027 UTC
+          </div>
+
+          <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            The Christmas 2026 promotion has ended.
+          </h1>
+
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+            New signups for the Christmas 2026 free Pro window closed on Jan 1, 2027 (00:00 UTC).
+            You can still use Strawberry Free right away — including instant no-login Guest Mode
+            and 46 HD voices with Google Sign-In — or upgrade to Strawberry Pro anytime for{" "}
+            {PRO_PLAN.priceLabel}.
+          </p>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="flex flex-col justify-between rounded-3xl border border-white/15 bg-[#121214] p-7">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
+                  Strawberry Free
+                </p>
+                <h2 className="mt-3 text-2xl font-bold text-white">Start Free on Android</h2>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                  Instant Guest Mode with zero sign-in wall, Bluetooth Car Mode, power-button
+                  Default Assistant, offline voice actions, and 46 HD voices when you sign in.
+                </p>
+              </div>
+              <div className="mt-7">
+                <a
+                  href={playStoreUrl({
+                    source: "strawberry_li",
+                    medium: "christmas_expired_free",
+                    campaign: "christmas_2026_expired",
+                  })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-transform hover:scale-[1.02]"
+                >
+                  Get Strawberry Free on Google Play
+                </a>
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between rounded-3xl border border-[#FF5C6C]/50 bg-[#121214] p-7">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#FF5C6C]">
+                  {PRO_PLAN.name}
+                </p>
+                <h2 className="mt-3 text-2xl font-bold text-white">{PRO_PLAN.priceLabel}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+                  Get {PRO_PLAN.hdVoiceMultiplier}× HD streaming voice across all 46 voices,
+                  flagship Pro AI, and live web search — billed via Google Play, cancel anytime.
+                </p>
+              </div>
+              <div className="mt-7">
+                <Link
+                  href="/pro"
+                  className="inline-flex w-full items-center justify-center rounded-full bg-[#FF5C6C] px-6 py-3 text-sm font-semibold text-black transition-transform hover:scale-[1.02]"
+                >
+                  Explore Strawberry Pro ({PRO_PLAN.priceLabel})
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <p className="mt-8 text-xs leading-relaxed text-zinc-500">
+            Already claimed your promotional Pro window before Jan 1, 2027? Your active access
+            continues automatically until its end date with no automatic charge.
+          </p>
+        </main>
+        <CTA />
+        <Footer />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-black text-[#FAFAFA]">
       <script
@@ -65,9 +157,7 @@ export default function Christmas2026Page() {
         </h1>
 
         <p className="mt-5 text-base leading-relaxed text-zinc-400 sm:text-lg">
-          {CHRISTMAS_2026.summary} Experience {PRO_PLAN.hdVoiceMultiplier}× HD streaming voice,
-          flagship Pro AI, and live web search right from your Android power button or car
-          Bluetooth.
+          {CHRISTMAS_2026_OFFER_COPY}
         </p>
 
         {/* Two Offer Cards */}
@@ -78,11 +168,11 @@ export default function Christmas2026Page() {
                 New 2026 Signups
               </span>
               <h2 className="mt-4 text-3xl font-bold text-white">
-                {CHRISTMAS_2026.newSignupMonths} Month Free
+                {CHRISTMAS_2026.newSignupDays} Days Free
               </h2>
               <p className="mt-2 text-sm text-zinc-400">
-                Install Strawberry on Android and sign in with Google to activate your first month
-                of Strawberry Pro (€4.99 value) free.
+                Install Strawberry on Android and sign in with Google before Jan 1, 2027 (00:00
+                UTC) to get 30 days of Strawberry Pro free. {CHRISTMAS_2026_NO_CARD_SHORT}
               </p>
               <ul className="mt-5 space-y-2.5 text-sm text-zinc-300">
                 <li className="flex items-start gap-2">
@@ -95,7 +185,10 @@ export default function Christmas2026Page() {
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5C6C]" aria-hidden="true" />
-                  <span>Then {PRO_PLAN.priceLabel}, cancel anytime</span>
+                  <span>
+                    No payment method required — no automatic charge. Keep Strawberry Free or
+                    subscribe via Google Play for {PRO_PLAN.priceLabel} after
+                  </span>
                 </li>
               </ul>
             </div>
@@ -110,7 +203,7 @@ export default function Christmas2026Page() {
                 rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-transform hover:scale-[1.02]"
               >
-                Install &amp; Claim 1 Month Free
+                Install &amp; Claim 30 Days Free
               </a>
             </div>
           </div>
@@ -124,10 +217,7 @@ export default function Christmas2026Page() {
               <h2 className="mt-4 text-3xl font-bold text-white">
                 {CHRISTMAS_2026.earlyUserMonths} Months Free
               </h2>
-              <p className="mt-2 text-sm text-zinc-300">
-                Joined Strawberry early before v2.0? Update on Google Play and sign in with your
-                existing Google account to enjoy 3 months of Strawberry Pro on us.
-              </p>
+              <p className="mt-2 text-sm text-zinc-300">{FOUNDING_USER_OFFER_COPY}</p>
               <ul className="mt-5 space-y-2.5 text-sm text-zinc-200">
                 <li className="flex items-start gap-2">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5C6C]" aria-hidden="true" />
@@ -139,7 +229,7 @@ export default function Christmas2026Page() {
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5C6C]" aria-hidden="true" />
-                  <span>Automatic eligibility for verified early accounts</span>
+                  <span>No card required &amp; automatic eligibility for verified early accounts</span>
                 </li>
               </ul>
             </div>
@@ -184,8 +274,8 @@ export default function Christmas2026Page() {
                 3
               </span>
               <span>
-                Your eligible Christmas 2026 Strawberry Pro offer appears directly inside the app —
-                unlocking 15× HD streaming voice, flagship Pro AI, and live web search.
+                Your eligible Christmas 2026 Strawberry Pro access activates directly inside the
+                app with no payment method required and no automatic charge.
               </span>
             </li>
           </ol>
